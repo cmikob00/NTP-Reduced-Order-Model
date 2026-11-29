@@ -1,0 +1,59 @@
+{
+  "id": "nrx-a6",
+  "name": "NRX-A6",
+  "program": "NERVA",
+  "test_date": "1967",
+  "reference": "Finseth, NASA-CR-184270 (1991); NRX-A6 test reports",
+  "page_or_section": "",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": null,
+    "n_fuel_elements": null,
+    "element_flat_to_flat_m": null,
+    "n_channels_per_element": null,
+    "channel_Dh_m": null,
+    "heated_length_m": 0.89,
+    "extras": {
+      "notes": "Full-flow, high-temperature demonstration"
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite",
+    "coating": "NbC",
+    "moderator": "",
+    "reflector": "",
+    "enrichment_wt_pct": 93.0,
+    "notes": ""
+  },
+  "operating_points": [
+    {
+      "name": "62-minute full-power",
+      "power_MW": {
+        "value": 1100.0,
+        "sigma": 20.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "mdot_kg_s": null,
+      "chamber_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2400.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "estimated",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "duration_s": 3720.0,
+      "Isp_s": null,
+      "thrust_N": null,
+      "extras": {}
+    }
+  ],
+  "notes": "Longest continuous full-power run of the NRX series; key HT validation point.",
+  "data_quality": "high",
+  "extras": {}
+}
