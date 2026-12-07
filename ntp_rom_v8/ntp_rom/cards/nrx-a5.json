@@ -1,0 +1,95 @@
+{
+  "id": "nrx-a5",
+  "name": "NRX-A5",
+  "program": "NERVA",
+  "test_date": "1966-06",
+  "reference": "Finseth, NASA-CR-184270 (1991): NRX A5 text (pp. 103-107); Table C-1",
+  "page_or_section": "NRX A5 section; Table C-1; App. D pp. D-90 ff.",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1584,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "Element count 1584 reported. Two rows of peripheral elements externally NbC-coated (vs one row on NRX/EST). Same 35-in class core as earlier NRX. Nozzle expansion ratio 10:1."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite",
+    "coating": "NbC (Y-12 and WAFF production) + limited Mo overcoat experiment",
+    "moderator": "graphite",
+    "reflector": "Be (inner graphite reflector still present)",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. Y-12 elements substantially out-performed WAFF elements (mass loss 16 g vs 37 g; breakage 9.7 % vs 70 %)."
+  },
+  "operating_points": [
+    {
+      "name": "accumulated full-power (2 starts)",
+      "power_MW": {
+        "value": 1120.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 average 1120 MW; individual runs \u22481080\u20131120 MW."
+      },
+      "mdot_kg_s": {
+        "value": 32.6,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 4047000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (>2400 kPa)."
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2287.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 fuel-exit average."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2222.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Accumulated 22.4 min \u2265 2222 K (4000 R); 30.1 min \u2265 2056 K (3700 R)."
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": null,
+      "duration_s": 1740.0,
+      "Isp_s": {
+        "value": 841.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lower bound (>841 s)."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "Two full-power runs (15.5 min + 14.5 min). Terminated by reactivity loss (control-drum position limit of 145\u00b0 = 2.2 $ corrosion loss). Fixed-drum startup from low power demonstrated."
+      }
+    }
+  ],
+  "notes": "Last NRX reactor that still used the inner graphite reflector. Important data point for corrosion rate vs NRX-A6 (which eliminated the inner reflector and added Mo overcoat + tighter dimensional control).",
+  "data_quality": "high",
+  "extras": {}
+}

@@ -1,0 +1,93 @@
+{
+  "id": "kiwi-b4e",
+  "name": "KIWI-B4E",
+  "program": "Rover",
+  "test_date": "1964-08/09",
+  "reference": "Finseth, NASA-CR-184270 (1991): KIWI B4E text (pp. 53-58); Table C-1",
+  "page_or_section": "KIWI B4E section; Table C-1",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": null,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "First reactor to use pyrolytic-graphite-coated UC2 particles (solved the UO2 back-reaction problem). 10 different uranium loadings for radial power flattening. Restart demonstrated after first full-power run."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (pyrolytic-C coated UC2 particles, 50\u2013150 \u00b5m)",
+    "coating": "NbC (tube-cladding process, \u22480.005 cm)",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. First successful coated-particle fuel."
+  },
+  "operating_points": [
+    {
+      "name": "Table C-1 average (2 starts)",
+      "power_MW": {
+        "value": 937.0,
+        "sigma": 20.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "mdot_kg_s": {
+        "value": 31.0,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "chamber_pressure_Pa": {
+        "value": 3427000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 1972.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 chamber/exit average."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1972.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": null,
+      "duration_s": 480.0,
+      "Isp_s": {
+        "value": 834.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {}
+    }
+  ],
+  "notes": "Key technology milestone: first successful coated-particle fuel and first deliberate restart of a full-power nuclear rocket reactor. Vibration problems of KIWI-B4A solved.",
+  "data_quality": "medium",
+  "extras": {}
+}

@@ -1,0 +1,154 @@
+{
+  "id": "phoebus-2a",
+  "name": "Phoebus-2A",
+  "program": "Rover",
+  "test_date": "1968-06/07",
+  "reference": "Finseth, NASA-CR-184270 (1991): Phoebus 2A text (pp. 70-77); Table C-1; Fig. 36 size comparison",
+  "page_or_section": "PHOEBUS 2A section; Table C-1; App. D pp. D-46 ff.",
+  "geometry": {
+    "core_diameter_m": 1.397,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 4789,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00279,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "Core diameter 55 in (139.7 cm) reported. Channel diameter increased from 0.254 cm to 0.279 cm relative to Phoebus-1B/NRX class. Regeneratively cooled (two-pass) metallic tie-tube support (\u224810 % of flow returns to core inlet). Element count 4789 reported."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (pyrolytic-carbon coated UC2 beads)",
+    "coating": "NbC (tapered) + Mo overcoat",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed (standard Rover practice). Experimental coating variants (NbBr5, CH4 process, duplex) included."
+  },
+  "operating_points": [
+    {
+      "name": "full-power hold (26 Jun 1968)",
+      "power_MW": {
+        "value": 4082.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Peak thermal power achieved; design target was 5000 MW. Clamp-band temperature limit prevented higher power."
+      },
+      "mdot_kg_s": {
+        "value": 118.8,
+        "sigma": 1.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "262 lb/s total; Table C-1 lists 119.0 kg/s average."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3827000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 value (\u2248555 psia)."
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2256.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Chamber temperature 2256 K (4060 R). Design target 2500 K."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2256.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Same as fuel-exit average (regenerative tie-tube flow returns upstream of fuel, so chamber \u2248 fuel exit)."
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": null,
+      "duration_s": 744.0,
+      "Isp_s": {
+        "value": 821.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum Isp (based on fuel-exit temperature)."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "Two-pass regenerative tie-tube cooling eliminates the large cold bypass that depressed chamber temperature in single-pass designs (Pewee, earlier NRX). Highest power ever achieved by a gas-cooled reactor."
+      }
+    },
+    {
+      "name": "Table C-1 average (4 starts)",
+      "power_MW": {
+        "value": 4082.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "mdot_kg_s": {
+        "value": 119.0,
+        "sigma": 1.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "chamber_pressure_Pa": {
+        "value": 3827000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2256.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2256.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": null,
+      "duration_s": 744.0,
+      "Isp_s": {
+        "value": 821.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {}
+    }
+  ],
+  "notes": "Highest-power Rover reactor. Regenerative (two-pass) tie-tube cooling is the key architectural difference from Pewee/NRX. Design point was 5000 MW / 2500 K; thermal limit on clamp-band segments limited the run to 4082 MW / 2256 K. Four starts total.",
+  "data_quality": "high",
+  "extras": {}
+}

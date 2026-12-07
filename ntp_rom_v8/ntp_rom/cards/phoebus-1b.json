@@ -1,0 +1,95 @@
+{
+  "id": "phoebus-1b",
+  "name": "Phoebus-1B",
+  "program": "Rover",
+  "test_date": "1967-02",
+  "reference": "Finseth, NASA-CR-184270 (1991): Phoebus 1B text (pp. 67-69); Table C-1",
+  "page_or_section": "PHOEBUS 1B section; Table C-1; App. D pp. D-41 ff.",
+  "geometry": {
+    "core_diameter_m": 0.889,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1498,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "Core diameter 35 in class (same as NRX/Phoebus-1A). 1498 elements reported. 49 experimental elements had reamed 0.279 cm channels (Phoebus-2A precursor). Unloaded graphite tips (2.54 cm) glued to hot ends."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (pyrolytic-carbon coated UC2)",
+    "coating": "NbC (\u224850\u201390 g) + Mo overcoat (\u22482 g)",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. External NbC coating experiment on some elements; mid-band Mo overcoat to mitigate mid-range corrosion."
+  },
+  "operating_points": [
+    {
+      "name": "full-power hold (23 Feb 1967)",
+      "power_MW": {
+        "value": 1450.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Peak power; average full-power \u22481290 MW (Table C-1)."
+      },
+      "mdot_kg_s": {
+        "value": 38.1,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 5075000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (\u2248736 psia)."
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2244.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Peak fuel-exit gas 2244 K (4400 R). Design target 2500 K."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2094.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 average chamber temperature. Single-pass tie-rod cooling still present (cold bypass depresses chamber T relative to fuel exit)."
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": null,
+      "duration_s": 1800.0,
+      "Isp_s": {
+        "value": 825.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum Isp (avg); peak 851 s."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "30 min above 1250 MW. Single-pass tie-rod cooling still used (chamber T << fuel-exit T). Mo overcoat + external NbC coating experiments."
+      }
+    }
+  ],
+  "notes": "Important intermediate step between Phoebus-1A and Phoebus-2A. Demonstrated higher power density (\u22481 MW/element) and improved corrosion resistance with Mo overcoat. Still single-pass tie-rod architecture.",
+  "data_quality": "high",
+  "extras": {}
+}

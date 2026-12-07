@@ -1,0 +1,182 @@
+{
+  "id": "nrx-a6",
+  "name": "NRX-A6",
+  "program": "NERVA",
+  "test_date": "1967-12-15",
+  "reference": "Finseth, NASA-CR-184270 (1991): NRX A6 text; App. D Fig. D-78..D-83; Table C-1",
+  "page_or_section": "NRX A6 section; App. D pp. D-95..D-101; Table C-1",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1620,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.0025,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "ALL ASSUMED / unverified: element count 1620 (carried over), 19 holes, 2.5 mm channels, 132 cm length (Finseth gives 132 cm for Phoebus-1B/NERVA-class elements; the previous card used 0.89 m).  Verify against the A6 report."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite",
+    "coating": "NbC + Mo overcoat",
+    "moderator": "graphite/none",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "enrichment ASSUMED"
+  },
+  "operating_points": [
+    {
+      "name": "62-minute full-power hold (text)",
+      "power_MW": {
+        "value": 1130.0,
+        "sigma": 20.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "'1130 MW thermal' (1125 MW lower bound; neutronic power 1250 MW)"
+      },
+      "mdot_kg_s": {
+        "value": 32.7,
+        "sigma": 0.3,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "72.0 lb/s"
+      },
+      "chamber_pressure_Pa": {
+        "value": 4089000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "593 psia"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 4960000.0,
+        "sigma": 400000.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "NOT in Finseth; carried over from the previous card -- verify"
+      },
+      "T_exit_gas_K": {
+        "value": 2472.222222222222,
+        "sigma": 60.0,
+        "plus": null,
+        "minus": null,
+        "source": "digitized",
+        "notes": "Fig. D-82 flow-weighted average fuel exit gas, ~4450 R (curve spans ~4450-4600 R)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2300.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "4140 R nominal; CALCULATED from cluster exit gas temperature; Finseth notes it read low (gas stratification near the wall thermocouples); >= 2278 K for 62 min"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "NOT in Finseth for A6; Pewee value"
+      },
+      "duration_s": 3720.0,
+      "Isp_s": {
+        "value": 869.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum Isp (avg)"
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "No stream breakdown for A6 in Finseth; chamber T < fuel exit T implies a cooler stream joins the chamber (tie tubes, periphery)."
+      }
+    },
+    {
+      "name": "Table C-1 averages (2 starts)",
+      "power_MW": {
+        "value": 1199.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "avg full power per Table C-1 (differs from the 1130 MW text value: Finseth warns tables are approximate)"
+      },
+      "mdot_kg_s": {
+        "value": 32.7,
+        "sigma": 0.3,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "chamber_pressure_Pa": {
+        "value": 4151000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 4960000.0,
+        "sigma": 400000.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2558.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2406.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": ""
+      },
+      "duration_s": 3623.0,
+      "Isp_s": {
+        "value": 869.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {}
+    }
+  ],
+  "notes": "Longest continuous full-power run (62 min >= 2278 K). 14 fuel-loading zones (23.9-132.4 g/element) flatten the axial/radial power distribution.",
+  "data_quality": "medium",
+  "extras": {}
+}

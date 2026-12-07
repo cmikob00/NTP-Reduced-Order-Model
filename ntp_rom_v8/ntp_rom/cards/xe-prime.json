@@ -1,0 +1,95 @@
+{
+  "id": "xe-prime",
+  "name": "XE-Prime",
+  "program": "NERVA",
+  "test_date": "1968-12 to 1969-09",
+  "reference": "Finseth, NASA-CR-184270 (1991): XE-PRIME text (pp. 112-127); Table C-1",
+  "page_or_section": "XE-PRIME section; Table C-1; App. D pp. D-102 ff.",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": null,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "Flight-type close-coupled engine configuration (hot-bleed cycle). Used NRX-A5 type fuel. Exact element count not stated in Finseth summary; geometry otherwise NRX-class."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (NRX-A5 type)",
+    "coating": "NbC",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. Hot-bleed bootstrap cycle demonstrated in flight-like arrangement."
+  },
+  "operating_points": [
+    {
+      "name": "Table C-1 average (28 starts)",
+      "power_MW": {
+        "value": 1137.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 average full power."
+      },
+      "mdot_kg_s": {
+        "value": 32.8,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3806000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (>2400 kPa); engine rating 3861 kPa (560 psia)."
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2267.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1; engine rating 2272 K (4090 R)."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2267.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": null,
+      "duration_s": 1680.0,
+      "Isp_s": {
+        "value": 841.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lower bound (>841 s)."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "28 separate startups. Demonstrated hot-bleed bootstrap, multiple restart capability, and flight-type close-coupled propellant feed system. Longest cumulative operation of any NERVA engine system."
+      }
+    }
+  ],
+  "notes": "Closest approach to a flight engine configuration in the entire Rover/NERVA program. Engine rating 1140 MW / 560 psia / 4090 R. Extensive restart and control-mode testing.",
+  "data_quality": "medium-high",
+  "extras": {}
+}
