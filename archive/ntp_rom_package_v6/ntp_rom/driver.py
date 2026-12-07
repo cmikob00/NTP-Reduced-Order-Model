@@ -323,7 +323,7 @@ def make_plots(res: EngineResult, out_dir: Path):
     ax = axes[1, 0]
     ax.plot(x_cm, ch.M, "m-", lw=1.8, label="Mach")
     ax.set_xlabel("Axial location (cm)")
-    ax.set_ylabel("Mach number")
+    ax.set_ylabel("Mach number", color="m")
     ax.grid(True, alpha=0.3)
     ax.set_title("Mach number")
     ax2 = ax.twinx()

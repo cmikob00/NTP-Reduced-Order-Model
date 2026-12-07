@@ -1,0 +1,61 @@
+{
+  "id": "pewee-1",
+  "name": "Pewee-1",
+  "program": "Rover",
+  "test_date": "1968",
+  "reference": "Finseth, NASA-CR-184270 (1991); also various LANL reports",
+  "page_or_section": "Pewee section",
+  "geometry": {
+    "core_diameter_m": 0.53,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 402,
+    "element_flat_to_flat_m": null,
+    "n_channels_per_element": null,
+    "channel_Dh_m": null,
+    "heated_length_m": 0.89,
+    "extras": {
+      "notes": "Small high-power-density core for fuel screening"
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (coated)",
+    "coating": "NbC / ZrC variants tested",
+    "moderator": "graphite",
+    "reflector": "Be / graphite",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Multiple coating and matrix experiments in the same core"
+  },
+  "operating_points": [
+    {
+      "name": "full-power hold",
+      "power_MW": {
+        "value": 503.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "mdot_kg_s": null,
+      "chamber_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2550.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "duration_s": 2400.0,
+      "Isp_s": null,
+      "thrust_N": null,
+      "extras": {
+        "peak_fuel_T_K": 2750.0
+      }
+    }
+  ],
+  "notes": "Set records for average power density and exit gas temperature. ZrC coatings outperformed NbC for corrosion. Numbers above are approximate; consult Finseth + primary test reports before quantitative calibration.",
+  "data_quality": "medium",
+  "extras": {}
+}
