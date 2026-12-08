@@ -1,0 +1,114 @@
+{
+  "id": "kiwi-b4d",
+  "name": "KIWI-B4D",
+  "program": "Rover",
+  "test_date": "1964-05-13",
+  "reference": "Finseth, NASA-CR-184270 (1991): KIWI B4D text (pp. 47-58); Table C-1",
+  "page_or_section": "KIWI B4D section; Table C-1; App. D pp. D-27 ff.",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1542,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "1542 fuel elements (Finseth). 42 outer elements cut to perimeter with 16 channels. Element length 131.78 cm, ~1.9 cm flat-to-flat, 19 coolant holes. First reactor with vibration fixes from post-B4A cold-flow program (hot-end seal, leaf springs, periphery flow slots, flexible metal wrapper)."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (majority UO2-loaded; 212 elements pyro-coated UC beads of B4E design)",
+    "coating": "NbC",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. 12 oxide loadings + 6 beaded loadings for radial flattening. First substantial use of coated-particle (beaded) fuel in a power reactor (108 central + 104 perimeter beaded elements)."
+  },
+  "operating_points": [
+    {
+      "name": "full-power hold (13 May 1964)",
+      "power_MW": {
+        "value": 915.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 average 915 MW; text peak 990 MW. Hold terminated at 64 s by nozzle-tube rupture (liquid-air/ozone micro-explosions), not core failure."
+      },
+      "mdot_kg_s": {
+        "value": 31.1,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3606000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (3606 kPa)."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2378.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 fuel-exit average; peak 2539 K."
+      },
+      "T_exit_peak_K": {
+        "value": 2539.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 peak."
+      },
+      "T_chamber_K": {
+        "value": 2006.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 chamber average; peak 2156 K. Single-pass cooling."
+      },
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Cold-inlet default."
+      },
+      "duration_s": 64.0,
+      "Isp_s": {
+        "value": 837.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1; peak 865 s."
+      },
+      "streams": [],
+      "extras": {
+        "note": "No core vibration or fuel ejection. Core post-test: no broken elements. First completely automatic startup from source power. Nozzle failure was external (ozone), not a core issue."
+      }
+    }
+  ],
+  "notes": "Critical intermediate between vibration-plagued B4A and successful B4E. Demonstrated structural fixes and first automatic startup. Short full-power hold due to nozzle, not reactor. Partial coated-particle fuel loading.",
+  "data_quality": "high",
+  "extras": {}
+}

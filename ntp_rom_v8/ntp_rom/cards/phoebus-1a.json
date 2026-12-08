@@ -1,0 +1,109 @@
+{
+  "id": "phoebus-1a",
+  "name": "Phoebus-1A",
+  "program": "Rover",
+  "test_date": "1965-06-25",
+  "reference": "Finseth, NASA-CR-184270 (1991): Phoebus 1A text (pp. 63-66); Table C-1; App. D pp. D-38 ff.",
+  "page_or_section": "PHOEBUS 1A section; Table C-1",
+  "geometry": {
+    "core_diameter_m": 0.889,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1534,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "1534 full-length (132 cm) hexagonal elements. Most 19-channel; 42 peripheral elements had 16 channels. 27 different fuel loadings for radial flattening. Same 35-in class core as NRX/Phoebus-1B."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (pyrolytic-graphite coated UC2 particles)",
+    "coating": "NbC",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed (standard Rover practice). Coated-particle fuel continued from KIWI-B4E."
+  },
+  "operating_points": [
+    {
+      "name": "full-power hold (25 Jun 1965)",
+      "power_MW": {
+        "value": 1090.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Full power held ~10.5 min before LH2 dewars ran dry and turbopump overspeed scrammed the reactor."
+      },
+      "mdot_kg_s": {
+        "value": 31.4,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 / Finseth text."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3772000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (\u2248547 psia)."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2444.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Fuel-element exit temperature 2444 K (4400 R)."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2278.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Nozzle chamber temperature 2278 K (4100 R). Single-pass cooling still present."
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "NOT in Finseth for this reactor; cold-inlet default used by ROM"
+      },
+      "duration_s": 630.0,
+      "Isp_s": {
+        "value": 849.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum Isp."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "Intermediate hold at 565 MW / 26.8 kg/s (chamber ~1575 K, fuel ~1700 K) for ~1 min before ramp to full power. Premature shutdown due to LH2 depletion prevented longer duration / restart."
+      }
+    }
+  ],
+  "notes": "First Phoebus-class reactor. Extension of KIWI-B4E technology with higher power density goal. Post-test: hot end of core fused (stainless liners melted); NbC coating on periphery showed little corrosion. Single-pass tie-rod architecture.",
+  "data_quality": "high",
+  "extras": {}
+}

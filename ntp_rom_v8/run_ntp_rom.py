@@ -10,10 +10,13 @@ Supported <card> values (aliases in parentheses):
   pewee-1   (pewee)
   nrx-a6    (nrx)
   nrx-a5
+  nrx-a3
   phoebus-2a (phoebus2a)
   phoebus-1b (phoebus1b)
   xe-prime  (xeprime, xe)
   kiwi-b4e  (kiwi)
+  kiwi-b4d
+  nf-1      (nf1, nuclear-furnace)
   synthetic
   both          # pewee + nrx-a6 (legacy)
   all           # every historical card
@@ -27,10 +30,13 @@ from ntp_rom.driver import main
 # Short names accepted as the first positional argument
 KNOWN = {
     "pewee", "pewee-1",
-    "nrx", "nrx-a6", "nrx-a5",
+    "nrx", "nrx-a6", "nrx-a5", "nrx-a3", "nrx-est", "nrx/est",
     "phoebus-2a", "phoebus2a", "phoebus-1b", "phoebus1b",
+    "phoebus-1a", "phoebus1a",
     "xe-prime", "xeprime", "xe",
-    "kiwi-b4e", "kiwi",
+    "kiwi-b4e", "kiwi-b4d", "kiwi",
+    "nf-1", "nf1", "nuclear-furnace",
+    "rd-0410", "rd0410", "11b91",
     "synthetic", "both", "all", "notes", "list",
 }
 

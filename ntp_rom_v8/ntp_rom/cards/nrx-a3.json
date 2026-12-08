@@ -1,0 +1,106 @@
+{
+  "id": "nrx-a3",
+  "name": "NRX-A3",
+  "program": "NERVA",
+  "test_date": "1965-04/05",
+  "reference": "Finseth, NASA-CR-184270 (1991): NRX A3 text (pp. 94-103); Table C-1",
+  "page_or_section": "NRX A3 section; Table C-1; App. D pp. D-60 ff.",
+  "geometry": {
+    "core_diameter_m": 0.88,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1626,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "1626 fueled elements, 132 cm long cylinder ~44 cm radius, 172 kg enriched U (Finseth). Graphite barrel 5.3 cm + Be reflector 11.7 cm with 12 control drums. First NRX with external NbC coating on outermost peripheral row."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite",
+    "coating": "NbC (external coating on periphery row)",
+    "moderator": "graphite",
+    "reflector": "Be (inner graphite barrel still present)",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. Periphery externally NbC-coated based on NRX-A2 corrosion findings."
+  },
+  "operating_points": [
+    {
+      "name": "Table C-1 average (3 starts)",
+      "power_MW": {
+        "value": 1093.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1. First run 1093 MW for 3.5 min; second restart 13.1 min at full power."
+      },
+      "mdot_kg_s": {
+        "value": 33.3,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3930000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (3930 kPa)."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2400.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lists >2400 K (lower bound)."
+      },
+      "T_chamber_K": {
+        "value": 2189.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 chamber average."
+      },
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Cold-inlet default."
+      },
+      "duration_s": 990.0,
+      "Isp_s": {
+        "value": 841.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lower bound (>841 s)."
+      },
+      "streams": [],
+      "extras": {
+        "note": "3 starts: 23 Apr (3.5 min full power, spurious turbopump trip), 20 May (13.1 min full power restart), 28 May (46 min low-medium map). Demonstrated LH2 cooldown, restart, and flow-control startup/shutdown."
+      }
+    }
+  ],
+  "notes": "First NERVA reactor with substantial full-power endurance and successful restart. Peripheral external NbC coating introduced. Important bridge from NRX-A2 to NRX/EST and later A-series.",
+  "data_quality": "high",
+  "extras": {}
+}

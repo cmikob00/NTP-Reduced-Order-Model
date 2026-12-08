@@ -132,6 +132,9 @@ class TestCard:
                 if raw is None:
                     return None
                 if isinstance(raw, dict):
+                    # treat {"value": null, ...} as missing
+                    if raw.get("value") is None and "value" in raw:
+                        return None
                     return Uncertainty(**{k: v for k, v in raw.items() if k in uf})
                 return Uncertainty(value=float(raw))
             kw = {k: U(op.get(k)) for k in U_KEYS}
@@ -196,6 +199,36 @@ def example_kiwi_b4e() -> TestCard:
     return load_card(CARD_DIR / "kiwi-b4e.json")
 
 
+def example_phoebus_1a() -> TestCard:
+    """Phoebus-1A: first Phoebus-class, 1090 MW / 2444 K exit."""
+    return load_card(CARD_DIR / "phoebus-1a.json")
+
+
+def example_nrx_est() -> TestCard:
+    """NRX/EST: first NERVA breadboard engine system (11 starts)."""
+    return load_card(CARD_DIR / "nrx-est.json")
+
+
+def example_rd_0410() -> TestCard:
+    """RD-0410 (11B91): Soviet heterogeneous ZrH-moderated carbide NRE."""
+    return load_card(CARD_DIR / "rd-0410.json")
+
+
+def example_nrx_a3() -> TestCard:
+    """NRX-A3: early NRX endurance & restart; first substantial full-power run + restart."""
+    return load_card(CARD_DIR / "nrx-a3.json")
+
+
+def example_nf_1() -> TestCard:
+    """NF-1 (Nuclear Furnace): last Rover nuclear test; fuels test bed (composite + carbide)."""
+    return load_card(CARD_DIR / "nf-1.json")
+
+
+def example_kiwi_b4d() -> TestCard:
+    """KIWI-B4D: vibration-fixed precursor to B4E; first automatic startup, no core vibration."""
+    return load_card(CARD_DIR / "kiwi-b4d.json")
+
+
 # Short-name → loader map used by the driver / CLI
 CARD_LOADERS = {
     "pewee":       example_pewee_1,
@@ -203,15 +236,27 @@ CARD_LOADERS = {
     "nrx":         example_nrx_a6,      # historical short alias kept for compatibility
     "nrx-a6":      example_nrx_a6,
     "nrx-a5":      example_nrx_a5,
+    "nrx-a3":      example_nrx_a3,
+    "nrx-est":     example_nrx_est,
+    "nrx/est":     example_nrx_est,
     "phoebus-2a":  example_phoebus_2a,
     "phoebus2a":   example_phoebus_2a,
     "phoebus-1b":  example_phoebus_1b,
     "phoebus1b":   example_phoebus_1b,
+    "phoebus-1a":  example_phoebus_1a,
+    "phoebus1a":   example_phoebus_1a,
     "xe-prime":    example_xe_prime,
     "xeprime":     example_xe_prime,
     "xe":          example_xe_prime,
     "kiwi-b4e":    example_kiwi_b4e,
+    "kiwi-b4d":    example_kiwi_b4d,
     "kiwi":        example_kiwi_b4e,
+    "nf-1":        example_nf_1,
+    "nf1":         example_nf_1,
+    "nuclear-furnace": example_nf_1,
+    "rd-0410":     example_rd_0410,
+    "rd0410":      example_rd_0410,
+    "11b91":       example_rd_0410,
 }
 
 

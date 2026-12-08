@@ -73,10 +73,16 @@ _CORE_VOL = {
     "pewee-1":    0.12,
     "nrx-a6":     0.35,
     "nrx-a5":     0.35,
+    "nrx-a3":     0.35,
+    "nrx-est":    0.35,
+    "phoebus-1a": 0.40,
     "phoebus-1b": 0.40,
     "phoebus-2a": 1.40,
     "xe-prime":   0.35,
     "kiwi-b4e":   0.30,
+    "kiwi-b4d":   0.30,
+    "nf-1":       0.05,   # 49-cell fuels test bed, not a propulsion core
+    "rd-0410":    0.16,   # ~0.5 m diam x 0.8 m
 }
 
 
@@ -138,16 +144,20 @@ def card_to_engine_inputs(
     n_per = g.n_channels_per_element or 19
     n_channels = int(g.n_channels_total or (g.n_fuel_elements or 1000) * n_per)
 
+    def _uval(u, default=None):
+        """Return Uncertainty.value if present and not None, else default."""
+        if u is None:
+            return default
+        v = getattr(u, "value", u)
+        return default if v is None else v
+
     mdot_total = (mdot_override if mdot_override is not None else
-                  op_card.mdot_kg_s.value if op_card.mdot_kg_s is not None
-                  else power_W / (15000.0 * 2000.0))
-    if op_card.core_inlet_pressure_Pa is not None:
-        p_in = op_card.core_inlet_pressure_Pa.value
-    elif op_card.chamber_pressure_Pa is not None:
-        p_in = op_card.chamber_pressure_Pa.value * 1.25
-    else:
-        p_in = 5.5e6
-    Tb_in = op_card.T_core_inlet_K.value if op_card.T_core_inlet_K is not None else 128.0
+                  _uval(op_card.mdot_kg_s, power_W / (15000.0 * 2000.0)))
+    p_in = _uval(op_card.core_inlet_pressure_Pa)
+    if p_in is None:
+        p_ch = _uval(op_card.chamber_pressure_Pa)
+        p_in = p_ch * 1.25 if p_ch is not None else 5.5e6
+    Tb_in = _uval(op_card.T_core_inlet_K, 128.0)
 
     geom = ChannelGeometry(L=L, Dh=Dh, n_channels=n_channels)
     if roughness is not None:
@@ -350,8 +360,10 @@ def _resolve_cards(card_arg: str, card_files: List[str]
         out = []
         for name, loader in CARD_LOADERS.items():
             # Prefer the canonical id form
-            if name in ("pewee-1", "nrx-a6", "nrx-a5", "phoebus-2a",
-                        "phoebus-1b", "xe-prime", "kiwi-b4e"):
+            if name in ("pewee-1", "nrx-a6", "nrx-a5", "nrx-a3", "nrx-est",
+                        "phoebus-1a", "phoebus-1b", "phoebus-2a",
+                        "xe-prime", "kiwi-b4e", "kiwi-b4d", "nf-1",
+                        "rd-0410"):
                 if name not in seen:
                     seen.add(name)
                     out.append((loader(), _CORE_VOL.get(name, 0.25)))
