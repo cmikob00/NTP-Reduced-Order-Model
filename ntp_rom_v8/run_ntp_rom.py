@@ -11,6 +11,7 @@ Supported <card> values (aliases in parentheses):
   nrx-a6    (nrx)
   nrx-a5
   nrx-a3
+  nrx-a2
   phoebus-2a (phoebus2a)
   phoebus-1b (phoebus1b)
   xe-prime  (xeprime, xe)
@@ -30,7 +31,7 @@ from ntp_rom.driver import main
 # Short names accepted as the first positional argument
 KNOWN = {
     "pewee", "pewee-1",
-    "nrx", "nrx-a6", "nrx-a5", "nrx-a3", "nrx-est", "nrx/est",
+    "nrx", "nrx-a6", "nrx-a5", "nrx-a3", "nrx-a2", "nrx-est", "nrx/est",
     "phoebus-2a", "phoebus2a", "phoebus-1b", "phoebus1b",
     "phoebus-1a", "phoebus1a",
     "xe-prime", "xeprime", "xe",

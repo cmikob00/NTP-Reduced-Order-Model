@@ -219,6 +219,11 @@ def example_nrx_a3() -> TestCard:
     return load_card(CARD_DIR / "nrx-a3.json")
 
 
+def example_nrx_a2() -> TestCard:
+    """NRX-A2: first NERVA full-power reactor (WANL); short hold, precursor to A3."""
+    return load_card(CARD_DIR / "nrx-a2.json")
+
+
 def example_nf_1() -> TestCard:
     """NF-1 (Nuclear Furnace): last Rover nuclear test; fuels test bed (composite + carbide)."""
     return load_card(CARD_DIR / "nf-1.json")
@@ -237,6 +242,7 @@ CARD_LOADERS = {
     "nrx-a6":      example_nrx_a6,
     "nrx-a5":      example_nrx_a5,
     "nrx-a3":      example_nrx_a3,
+    "nrx-a2":      example_nrx_a2,
     "nrx-est":     example_nrx_est,
     "nrx/est":     example_nrx_est,
     "phoebus-2a":  example_phoebus_2a,

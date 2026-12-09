@@ -74,6 +74,7 @@ _CORE_VOL = {
     "nrx-a6":     0.35,
     "nrx-a5":     0.35,
     "nrx-a3":     0.35,
+    "nrx-a2":     0.35,
     "nrx-est":    0.35,
     "phoebus-1a": 0.40,
     "phoebus-1b": 0.40,
@@ -360,7 +361,7 @@ def _resolve_cards(card_arg: str, card_files: List[str]
         out = []
         for name, loader in CARD_LOADERS.items():
             # Prefer the canonical id form
-            if name in ("pewee-1", "nrx-a6", "nrx-a5", "nrx-a3", "nrx-est",
+            if name in ("pewee-1", "nrx-a6", "nrx-a5", "nrx-a3", "nrx-a2", "nrx-est",
                         "phoebus-1a", "phoebus-1b", "phoebus-2a",
                         "xe-prime", "kiwi-b4e", "kiwi-b4d", "nf-1",
                         "rd-0410"):
