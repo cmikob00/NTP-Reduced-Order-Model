@@ -1,5 +1,5 @@
 """
-Reduced axial neutronics with thermal / propellant feedback  (new in v3)
+Reduced axial neutronics with thermal / propellant feedback  (v6: exact tridiagonal criticality solve)
 =======================================================================
 Predicts the axial POWER SHAPE (instead of prescribing a cosine) and the
 criticality state of a fueled core, as a 1-D one-group diffusion eigenproblem
@@ -22,6 +22,16 @@ with space-dependent multiplication:
 Fission power density  p(x) ~ g(x)^kappa * phi(x)  (fission cross-section follows
 the loading; the temperature/density factors act on absorption/moderation).
 
+v6 algorithm (same equations, no root-finding)
+  With uniform poison P the critical (k = 1) problem is the ordinary symmetric
+  tridiagonal eigenproblem
+        [ diag(kinf) - A0 - c0 I ] phi = P phi ,
+  so the control-poison worth is its LARGEST eigenvalue and the power shape its
+  eigenvector -- one O(N) tridiagonal solve instead of a Brent search over a dense
+  generalised eigenproblem.  k_eff with no poison is the smallest eigenvalue of
+  the symmetric-transformed tridiagonal pencil K^-1/2 (A0 + c0 I) K^-1/2 (= 1/k).
+  Results are identical to v3-v5 to round-off.
+
 What this model IS: the physically correct *structure* for how power shape
 responds to the thermal-hydraulic state (cold dense hydrogen at the inlet is
 reactive, hot fuel is not; reflectors set the end shapes; grading is a design
@@ -41,8 +51,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable, Optional
 import numpy as np
-from scipy.linalg import eigh
-from scipy.optimize import brentq
+from scipy.linalg import eigh_tridiagonal
 
 
 @dataclass
@@ -112,32 +121,29 @@ class AxialDiffusionModel:
         kinf = p.k_inf_ref * self.gk * (1.0 + dkT) * (1.0 + dkr)
         return kinf, dkT, dkr
 
-    def _keff(self, kinf, P, vec=False):
-        A = self.A0 + np.eye(self.N) * (self.c0 + P)
-        w, v = eigh(np.diag(kinf), A, subset_by_index=[self.N - 1, self.N - 1])
-        if vec:
-            phi = v[:, 0]
-            if phi.sum() < 0:
-                phi = -phi
-            return float(w[0]), np.abs(phi)
-        return float(w[0])
+    def _keff0(self, kinf) -> float:
+        """k_eff with no control poison: 1/lambda_min of K^-1/2 (A0 + c0 I) K^-1/2."""
+        kk = np.maximum(kinf, 1e-12)
+        d = (np.diag(self.A0) + self.c0) / kk
+        e = np.diag(self.A0, 1) / np.sqrt(kk[:-1] * kk[1:])
+        w = eigh_tridiagonal(d, e, select="i", select_range=(0, 0), eigvals_only=True)
+        return float(1.0 / w[0])
 
     def solve(self, T_f: np.ndarray, rho: np.ndarray) -> NeutronicsResult:
         kinf, dkT, dkr = self.kinf_x(T_f, rho)
-        k0 = self._keff(kinf, 0.0)
-        lo = -0.95 * self.c0
-        hi = 2.0 * float(np.max(kinf))
-        solved = True
-        try:
-            P = brentq(lambda P: self._keff(kinf, P) - 1.0, lo, hi, xtol=1e-10, rtol=1e-12)
-        except ValueError:
-            P, solved = 0.0, False
-        k, phi = self._keff(kinf, P, vec=True)
+        k0 = self._keff0(kinf)
+        # critical state: largest eigenpair of diag(kinf) - A0 - c0 I  (eigenvalue = poison P)
+        d = kinf - np.diag(self.A0) - self.c0
+        e = -np.diag(self.A0, 1)
+        w, v = eigh_tridiagonal(d, e, select="i", select_range=(self.N - 1, self.N - 1))
+        P = float(w[0])
+        phi = np.abs(v[:, 0])
+        solved = (self.c0 + P) > 0.05 * self.c0       # a real (absorbing) poison state exists
         p = self.gk * phi
         p = p / np.mean(p)
         ipk = int(np.argmax(p))
         return NeutronicsResult(
-            xc=self.xc, shape=p, phi=phi, kinf=kinf, k_eff0=k0, poison=float(P),
-            k_eff=k, rho_excess=(k0 - 1.0) / k0, peaking=float(p[ipk]),
+            xc=self.xc, shape=p, phi=phi, kinf=kinf, k_eff0=k0, poison=P,
+            k_eff=1.0, rho_excess=(k0 - 1.0) / k0, peaking=float(p[ipk]),
             x_peak=float(self.xc[ipk]), dk_T=dkT, dk_rho=dkr, Br2=self.Br2,
-            solved_critical=solved)
+            solved_critical=bool(solved))

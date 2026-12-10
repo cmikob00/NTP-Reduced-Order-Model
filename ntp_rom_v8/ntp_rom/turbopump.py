@@ -1,11 +1,18 @@
 """
-Simple turbopump / engine-cycle power balance for NTP
+Simple turbopump / engine-cycle power balance for NTP  (v6)
 =====================================================
 Models a classic hot-bleed (tap-off) cycle of the NERVA type.
 
 At steady state the turbine must supply exactly the power required by the
 pump (plus mechanical losses).  We solve for fraction of chamber gas that
 must be bled, diluted, and expanded through the turbine.
+
+v6: the turbine expansion and the bleed exhaust use the same equilibrium-hydrogen
+property model as the core (gasprops): isentropic drop from the real isentrope,
+actual exit state from the real enthalpy, exhaust energy from the real enthalpy
+difference to a full vacuum expansion.  The constant-cp / constant-gamma formulas
+of v1-v5 are gone; only the stated efficiencies and the turbine-inlet dilution
+fractions remain as assumptions.
 
 This is deliberately low-fidelity: constant efficiencies, ideal-gas enthalpy
 drop, no detailed component maps.  It is good enough to close a system-level
@@ -18,7 +25,7 @@ from dataclasses import dataclass
 from typing import Optional
 import numpy as np
 
-from .thermofluid import cp_H2, R_UNIV, molecular_weight
+from .gasprops import gas_state, T_from_entropy, T_from_enthalpy
 
 
 @dataclass
@@ -63,14 +70,16 @@ def turbine_enthalpy_drop(
     T_in: float,
     p_in: float,
     p_out: float,
-    gamma: float,
-    cp: float,
+    gamma: float = None,
+    cp: float = None,
 ) -> float:
-    """Ideal isentropic enthalpy drop [J/kg], then multiplied by eta_turb later."""
+    """Ideal (isentropic) real-gas enthalpy drop [J/kg].  gamma/cp are ignored
+    (kept in the signature for backward compatibility)."""
     if p_out >= p_in:
         return 0.0
-    pr = p_out / p_in
-    return cp * T_in * (1.0 - pr ** ((gamma - 1.0) / gamma))
+    st = gas_state(T_in, p_in)
+    T_s = T_from_entropy(st.s, p_out, T_guess=T_in * 0.7)
+    return st.h - gas_state(T_s, p_out).h
 
 
 def balance_hot_bleed(
@@ -97,14 +106,7 @@ def balance_hot_bleed(
     T_turb = params.T_turb_in_frac * Tc
     p_turb = params.p_turb_in_frac * Pc
 
-    MW = molecular_weight(T_turb, p_turb, use_dissociation=False)
-    Rs = R_UNIV / MW
-    cp = cp_H2(T_turb, p_turb, use_dissociation=False)
-    gamma = cp / (cp - Rs)
-
-    dh_ideal = turbine_enthalpy_drop(
-        T_turb, p_turb, params.p_turb_exit, gamma, cp
-    )
+    dh_ideal = turbine_enthalpy_drop(T_turb, p_turb, params.p_turb_exit)
     dh_actual = params.eta_turb * dh_ideal
 
     if dh_actual <= 0.0:
@@ -127,11 +129,17 @@ def balance_hot_bleed(
     else:
         msg = "ok"
 
-    # Turbine exit state and bleed-exhaust performance (a real Isp debit):
-    # remaining enthalpy is expanded to vacuum with a fixed efficiency.
-    T_out = T_turb - dh_actual / cp
-    h_exh = cp * max(T_out, 0.0)
-    Isp_bleed = params.exhaust_isp_eff * np.sqrt(2.0 * h_exh) / 9.80665
+    # Turbine exit state (real gas) and bleed-exhaust performance (a real Isp debit):
+    # the exit gas is expanded isentropically to (near) vacuum; the ideal jet energy
+    # is the real enthalpy difference, reduced by the exhaust efficiency.
+    st_in = gas_state(T_turb, p_turb)
+    h_out = st_in.h - dh_actual
+    T_out = T_from_enthalpy(h_out, params.p_turb_exit, T_guess=T_turb * 0.7)
+    st_out = gas_state(T_out, params.p_turb_exit)
+    p_vac = 1.0                                   # Pa: effectively vacuum
+    T_vac = T_from_entropy(st_out.s, p_vac, T_lo=3.0, T_guess=20.0)
+    dh_jet = max(h_out - gas_state(T_vac, p_vac).h, 0.0)
+    Isp_bleed = params.exhaust_isp_eff * np.sqrt(2.0 * dh_jet) / 9.80665
     turb_avail = mdot_bleed * dh_actual
 
     return CycleResult(

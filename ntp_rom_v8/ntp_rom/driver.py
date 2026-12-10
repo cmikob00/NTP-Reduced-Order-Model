@@ -17,6 +17,8 @@ Options
     --op N|all               operating point of the card (default 0; 'all' runs each)
     --upstream-heating f     fraction of reactor power not available downstream of the
                              core inlet (default 0.04; Table C-1 closure, historic.py)
+    --bypass-fraction f      cool-stream mass fraction when card has no tabulated streams
+                             (default: auto from T_exit-T_chamber gap; 0 disables)
     --close-pressure roughness|K_inlet|f_mult   infer that parameter from the card's chamber pressure
     --radial-peaking Fr  --hot-flow-factor Ff   hot-channel exit-gas / fuel temperatures
     --stream NAME:KG_S:TIN_K:TOUT_K   add a prescribed tie-rod-style stream (repeatable)
@@ -48,6 +50,7 @@ try:
     from .neutronics import NeutronicsParams
     from .coupled import EngineSetup, StructuralPath, ParallelStream, solve_core, CoreSolution
     from .historic import isp_equiv_ideal
+    from .gasprops import gas_state
     from . import diagnostics as dg
     from . import reporting
 except ImportError:                                   # run as a script
@@ -63,6 +66,7 @@ except ImportError:                                   # run as a script
     from ntp_rom.neutronics import NeutronicsParams
     from ntp_rom.coupled import EngineSetup, StructuralPath, ParallelStream, solve_core, CoreSolution
     from ntp_rom.historic import isp_equiv_ideal
+    from ntp_rom.gasprops import gas_state
     from ntp_rom import diagnostics as dg
     from ntp_rom import reporting
 
@@ -125,6 +129,68 @@ def _dataclass_from_dict(cls, d: dict, base=None):
     return dataclasses.replace(obj, **{k: v for k, v in (d or {}).items() if k in names})
 
 
+def _infer_default_bypass(op_card, mdot_total: float, Tb_in: float,
+                          bypass_fraction: Optional[float],
+                          power_W: float, p_ref_Pa: float,
+                          upstream_heating_fraction: float = 0.04):
+    """
+    When a card has no tabulated parallel streams, the listed mdot is total
+    flow while some fraction typically bypassed the fuel (tie rods, periphery,
+    leakage).  Putting 100 % of mdot through the fuel under-predicts fuel-exit
+    temperature and Finseth Isp.
+
+    Minimal reduced-order correction (0-D energy split only, no new PDE physics):
+
+      If bypass_fraction is given, use it.
+      Else if card T_exit is known, choose the cool-stream fraction so that the
+      core-stream energy balance lands on the card fuel-exit temperature:
+
+          mdot_core * (h(T_exit) - h(T_in)) ≈ P_reactor * (1 - upstream)
+
+      with mdot_core = (1 - f) * mdot_total  (bypass assumed lightly heated).
+
+      Clipped to [0.02, 0.25].  If the energy balance already overshoots T_exit
+      with f=0, no bypass is added.
+
+    The cool stream exits at a mild temperature so it carries little enthalpy.
+    """
+    if bypass_fraction is not None and bypass_fraction <= 0.0:
+        return []
+
+    T_exit = getattr(op_card.T_exit_gas_K, "value", None) if op_card.T_exit_gas_K else None
+    T_ch = getattr(op_card.T_chamber_K, "value", None) if op_card.T_chamber_K else None
+
+    if bypass_fraction is not None:
+        f = float(np.clip(bypass_fraction, 0.0, 0.40))
+        if f <= 0.0:
+            return []
+    else:
+        if T_exit is None or mdot_total <= 0.0 or power_W <= 0.0:
+            return []
+        try:
+            h_in = gas_state(Tb_in, p_ref_Pa).h
+            h_ex = gas_state(float(T_exit), p_ref_Pa).h
+        except Exception:
+            return []
+        dh = h_ex - h_in
+        if dh <= 1e3:
+            return []
+        P_core = power_W * (1.0 - upstream_heating_fraction)
+        # (1-f) * mdot * dh = P_core  =>  f = 1 - P_core/(mdot*dh)
+        one_minus_f = P_core / (mdot_total * dh)
+        if one_minus_f >= 0.98:
+            # Energy balance already reaches T_exit with little or no bypass
+            return []
+        f = float(np.clip(1.0 - one_minus_f, 0.02, 0.25))
+
+    mdot_b = f * mdot_total
+    if T_ch is not None:
+        T_out = float(np.clip(0.20 * T_ch + 0.80 * Tb_in, Tb_in + 20.0, max(T_ch, Tb_in + 21.0)))
+    else:
+        T_out = Tb_in + 120.0
+    return [ParallelStream("default-bypass", mdot_b, Tb_in, T_out)]
+
+
 def card_to_engine_inputs(
     card: TestCard, op_index: int = 0, peaking: float = 1.25,
     h_mult: float = 1.0, f_mult: float = 1.0, q_prime_scale: float = 1.0,
@@ -134,6 +200,7 @@ def card_to_engine_inputs(
     hot_flow_factor: Optional[float] = None, chamber_mixing: bool = True,
     upstream_heating_fraction: float = 0.04, k_inlet: float = 0.0,
     roughness: Optional[float] = None,
+    bypass_fraction: Optional[float] = None,
 ):
     """Return (geom, op, setup) for one operating point of a card."""
     op_card = card.operating_points[op_index]
@@ -183,6 +250,13 @@ def card_to_engine_inputs(
     if mdot_override is not None and op_card.mdot_kg_s is not None and streams:
         k = mdot_override / op_card.mdot_kg_s.value           # keep stream fractions
         streams = [dataclasses.replace(s, mdot=s.mdot * k) for s in streams]
+    # Infer cool bypass from fuel-exit energy balance when the card omitted
+    # stream breakdown.  Does nothing if streams already exist or bypass_fraction=0.
+    if not streams:
+        streams = _infer_default_bypass(
+            op_card, mdot_total, Tb_in, bypass_fraction,
+            power_W=power_W, p_ref_Pa=p_in,
+            upstream_heating_fraction=upstream_heating_fraction)
     Fr = radial_peaking if radial_peaking is not None else card.extras.get("radial_peaking", 1.0)
     plenum = np.pi * g.core_diameter_m ** 2 / 4.0 if g.core_diameter_m else None
     setup = EngineSetup(power_W=power_W, mdot_total=mdot_total, streams=streams,
@@ -303,9 +377,13 @@ def run_engine(
         put("thrust_N", thrust, op_card.thrust_N)
 
     nz, sp = setup.neutronics, setup.structural
+    mdot_bypass = sum(s.mdot for s in setup.streams)
     inputs_used = {
         "n_channels": geom.n_channels, "L_m": geom.L, "Dh_m": geom.Dh,
-        "mdot_total_kg_s": mdot_total, "power_total_MW": power_MW,
+        "mdot_total_kg_s": mdot_total, "mdot_core_kg_s": sol.mdot_core,
+        "mdot_bypass_kg_s": mdot_bypass,
+        "bypass_fraction": (mdot_bypass / mdot_total) if mdot_total > 0 else 0.0,
+        "power_total_MW": power_MW,
         "upstream_heating_fraction": setup.upstream_heating_fraction,
         "n_prescribed_streams": len(setup.streams),
         "Tb_in_K": op.Tb_in, "p_in_Pa": op.p_in, "shape_model": setup.shape_model,
@@ -397,6 +475,10 @@ def main(argv=None):
     ap.add_argument("--shape", choices=["diffusion", "cosine"], default="diffusion")
     ap.add_argument("--mdot", type=float, default=None, help="override total flow [kg/s]")
     ap.add_argument("--upstream-heating", type=float, default=0.04)
+    ap.add_argument("--bypass-fraction", type=float, default=None,
+                    help="cool-stream mass fraction when card has no tabulated streams. "
+                         "Default: auto-infer from T_exit-T_chamber gap (None). "
+                         "Set 0 to disable. Typical NRX/Phoebus values ~0.05-0.12.")
     ap.add_argument("--close-pressure", choices=["roughness", "K_inlet", "f_mult"], default=None,
                     help="infer this hydraulic parameter from the card's chamber pressure")
     ap.add_argument("--radial-peaking", type=float, default=None)
@@ -462,7 +544,7 @@ def main(argv=None):
                     radial_peaking=args.radial_peaking, hot_flow_factor=args.hot_flow_factor,
                     chamber_mixing=not args.no_chamber_mixing,
                     upstream_heating_fraction=args.upstream_heating, k_inlet=args.k_inlet,
-                    roughness=args.roughness)
+                    roughness=args.roughness, bypass_fraction=args.bypass_fraction)
                 for spec in args.stream:
                     nm, m_, ti, to = spec.split(":")
                     setup = dataclasses.replace(setup, streams=setup.streams + [
@@ -508,8 +590,15 @@ def main(argv=None):
             if not args.no_plot:
                 reporting.make_plots(res, out_dir)
                 reporting.make_comparison_plot(res, out_dir)
-    if not args.no_plot and len(results) > 1:
-        reporting.make_combined_comparison(results, out_dir)
+    # Batch outputs (always write master CSV; plot when not suppressed)
+    if results:
+        print(f"\n--- Batch summary ({len(results)} runs) → {out_dir}/ ---")
+        reporting.write_all_results_csv(results, out_dir)
+        if not args.no_plot:
+            reporting.make_thrust_isp_plot(results, out_dir)
+            reporting.make_observables_parity_plot(results, out_dir)
+            if len(results) > 1:
+                reporting.make_combined_comparison(results, out_dir)
     return 0
 
 

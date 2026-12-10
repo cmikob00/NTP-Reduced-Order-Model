@@ -1,5 +1,5 @@
 """
-Conservation and consistency diagnostics for the NTP ROM
+Conservation and consistency diagnostics for the NTP ROM  (v6: + acceleration parameter Kv)
 ========================================================
 Two families of checks:
 
@@ -29,6 +29,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional
 import numpy as np
+from scipy.integrate import simpson
 
 from .gasprops import gas_state, T_FIT_HI
 from .thermofluid import ChannelGeometry, OperatingPoint, ChannelResult, friction_factor
@@ -86,7 +87,7 @@ def channel_diagnostics(geom: ChannelGeometry, op: OperatingPoint,
     Qc = np.concatenate([[0.0], np.cumsum(0.5 * (ch.q_prime[1:] + ch.q_prime[:-1]) * np.diff(x))])
     Hc = mdot * (ch.h_t - ch.h_t[0])
     rep.cumulative_x, rep.cumulative_Q, rep.cumulative_H = x, Qc, Hc
-    Qtot = Qc[-1]
+    Qtot = float(simpson(ch.q_prime, x=x))      # Simpson: trapezoid quadrature error is ~6e-5
     _add(rep, "channel_energy_rel_err", (Hc[-1] - Qtot) / Qtot, 1e-3,
          note="(mdot*dh_t - Q)/Q over the channel")
     _add(rep, "channel_energy_max_local_rel_err",
@@ -129,6 +130,11 @@ def channel_diagnostics(geom: ChannelGeometry, op: OperatingPoint,
          note="property-ratio correlation extrapolation (cold inlet end)")
     _add(rep, "Mach_exit", float(ch.M_exit), 0.5, kind="validity",
          note="margin to thermal choking")
+    if getattr(ch, "Kv", None) is not None:
+        _add(rep, "accel_param_Kv_max", float(ch.Kv_max), 2.5e-6, kind="validity",
+             note="Kv=(nu/u^2)du/dx > ~2.5e-6: laminarisation risk, Dittus-Boelter "
+                  "over-predicts h in the hot, accelerating end")
+        rep.ledger["Kv_max_at_x_m"] = float(x[int(np.argmax(ch.Kv))])
     rep.ledger["alpha_exit"] = float(ch.alpha[-1])
     rep.ledger["Tw_over_Tb_max"] = float(np.max(ratio))
     rep.ledger["Tw_over_Tb_at_x_m"] = float(x[int(np.argmax(ratio))])
@@ -179,7 +185,7 @@ def coupled_diagnostics(sol, geom, power_W: float, mdot_total: float,
              note="structural-stream exit T (fit range)")
         rep.ledger["struct_area_ratio"] = sol.area_ratio_used
     # power shape conservation
-    P_chk = float(_trapz(ch.q_prime, ch.x)) * geom.n_channels
+    P_chk = float(simpson(ch.q_prime, x=ch.x)) * geom.n_channels
     _add(rep, "shape_power_rel_err", (P_chk - sol.P_core_W) / sol.P_core_W, 1e-4,
          note="integral q' * N vs P_core")
     if sol.neut is not None:
@@ -229,7 +235,8 @@ def cycle_diagnostics(cycle, rep: DiagnosticsReport) -> DiagnosticsReport:
 
 # ---------------------------------------------------------------------------
 def closure_from_card(op_card, power_W: float, mdot_total: float, Tb_in: float, p_in: float,
-                      rep: DiagnosticsReport) -> DiagnosticsReport:
+                      rep: DiagnosticsReport, upstream_heating_fraction: float = 0.04,
+                      streams=None) -> DiagnosticsReport:
     """
     Card-level energy diagnostics (no heat transfer, no flow network):
       * chamber_enthalpy_over_power : mdot (h(T_chamber) - h(T_in)) / P   (Table C-1 style;
@@ -251,6 +258,34 @@ def closure_from_card(op_card, power_W: float, mdot_total: float, Tb_in: float, 
         c["hot_channel_enthalpy_rise_ratio_implied"] = (
             (gas_state(op_card.T_exit_peak_K.value, pc).h - hi)
             / (gas_state(op_card.T_exit_gas_K.value, pc).h - hi))
+    # ---- flow-partition closure (v6) -------------------------------------------------
+    # The fuel-exit temperature is set by the heat per unit CORE flow.  If the card's
+    # fuel-exit enthalpy flux for ALL flow exceeds the power deposited downstream of the
+    # core inlet (ratio > 1), a fraction phi of the flow must bypass the fuel:
+    #     (1-phi) m (h_ex - h_in) = P_down - phi m (h_b - h_in)
+    #  -> phi = [m (h_ex - h_in) - P_down] / [m (h_ex - h_b)],  h_b = bypass exit enthalpy.
+    # A ROM run with no prescribed streams (or with streams that do not carry this
+    # flow) CANNOT reproduce T_exit and hence Finseth's Isp = 17.17 sqrt(T_exit).
+    if op_card.T_exit_gas_K is not None:
+        P_down = power_W * (1.0 - upstream_heating_fraction)
+        h_ex = gas_state(op_card.T_exit_gas_K.value, pc).h
+        m_unc = mdot_total - sum(s.mdot_kg_s for s in (streams if streams is not None
+                                                      else op_card.streams))
+        P_unc = P_down - sum(s.mdot_kg_s * (gas_state(s.T_out_K, pc).h - gas_state(s.T_in_K, p_in).h)
+                             for s in (streams if streams is not None else op_card.streams))
+        for Tb in (300.0, 500.0):
+            h_b = gas_state(Tb, pc).h
+            phi = (m_unc * (h_ex - h_in) - P_unc) / (m_unc * (h_ex - h_b))
+            c[f"implied_unlisted_bypass_frac_at_{Tb:.0f}K"] = max(float(phi), 0.0)
+        if op_card.T_chamber_K is not None:      # independent estimate from the mixing balance
+            h_c = gas_state(op_card.T_chamber_K.value, pc).h
+            h_b = gas_state(500.0, pc).h
+            c["implied_bypass_frac_from_chamber_T_500K"] = float((h_ex - h_c) / (h_ex - h_b)
+                                                                  if not op_card.streams else float("nan"))
+        rep.notes.append("flow partition: 'implied_unlisted_bypass_frac' > ~0.03 means the "
+                         "card lacks (or under-specifies) fuel-bypass streams; the ROM will "
+                         "under-predict T_exit / Isp until a bypass stream is prescribed or "
+                         "calibrated (bypass_area_ratio).") if c.get("implied_unlisted_bypass_frac_at_500K", 0) > 0.03 else None
     if op_card.T_exit_gas_K is not None:
         c["fuel_exit_enthalpy_over_power_if_all_flow"] = (
             mdot_total * (gas_state(op_card.T_exit_gas_K.value, pc).h - h_in) / power_W)

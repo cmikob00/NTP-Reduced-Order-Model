@@ -21,6 +21,19 @@ Supported <card> values (aliases in parentheses):
   synthetic
   both          # pewee + nrx-a6 (legacy)
   all           # every historical card
+
+Batch outputs (written to --out-dir, default results/):
+  all_results.csv      one row per run (ROM + card values + residuals + test_class)
+  thrust_vs_isp.png    thrust vs Isp — dual ROM Isp values (overview; kept for context)
+                       Large markers = ROM *delivered* Isp (F/mdot/g0, first-principles)
+                       + markers     = ROM *Finseth* Isp (17.17√T_exit)
+                       Grey squares  = card Finseth Isp (dashed = Finseth residual)
+  observables_parity.png   PRIMARY fidelity figure for calibration
+                       Parity panels (ROM vs card, 1:1 line):
+                         T_exit, T_chamber, P_chamber, power, mdot
+                       (Finseth Isp ≡ T_exit information — not a separate panel)
+  combined_comparison.png   (when >1 card) temperature residual bars
+  <tag>_summary.csv / _profiles.csv / _profiles.png / _comparison.png  per run
 """
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))

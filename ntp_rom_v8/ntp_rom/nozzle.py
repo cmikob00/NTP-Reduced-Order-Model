@@ -1,5 +1,5 @@
 """
-Nozzle performance model for NTP (solid-core)  (v2)
+Nozzle performance model for NTP (solid-core)  (v6)
 ===================================================
 1-D isentropic expansion from the *stagnation* chamber state, using the
 same equilibrium-hydrogen property model as the core channel.
@@ -16,6 +16,19 @@ Changes relative to v1
     The v1 "blend of two Isp estimates" is removed.
   * Energy audit: h0 - h_e - ue^2/2 (should be ~0) is returned.
 
+v6 changes
+----------
+  * Throat from the SONIC condition u^2 = a^2 (Brent on log p), which is the
+    maximum-mass-flux condition for the model's own (equilibrium or frozen) sound
+    speed; replaces the bounded minimiser.  Expansions use Newton temperature
+    inversions with warm starts (~10x faster).
+  * New flow model 'frozen_throat': shifting equilibrium to the throat, composition
+    frozen at the throat value downstream (the usual recombination-lag bracket for
+    high-area-ratio H2 nozzles; lies between 'equilibrium' and 'frozen').
+    Use compare_flow_models(..., include_frozen_throat=True) for the full bracket.
+  * Optional conical divergence loss: NozzleGeometry.half_angle_deg multiplies the
+    MOMENTUM term of the thrust by (1+cos a)/2.  Default None -> unchanged.
+
 Delivered Isp = eta_noz * ideal (kinetic / boundary-layer / divergence
 losses; typically 0.92-0.98).  eta_noz is a calibration parameter.
 """
@@ -24,7 +37,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 import numpy as np
-from scipy.optimize import brentq, minimize_scalar
+from scipy.optimize import brentq
 
 from .gasprops import gas_state, T_from_entropy, alpha_equilibrium
 
@@ -36,6 +49,7 @@ class NozzleGeometry:
     epsilon: float = 100.0          # area ratio Ae/At
     At: Optional[float] = None      # throat area [m^2] (optional)
     eta_noz: float = 0.96           # delivered/ideal Isp
+    half_angle_deg: Optional[float] = None   # conical divergence half-angle (None = ignored)
 
 
 @dataclass
@@ -68,8 +82,8 @@ class NozzleResult:
     flow_model: str = "equilibrium"
 
 
-def _expand(s0, p, alpha_fixed):
-    T = T_from_entropy(s0, p, alpha_fixed, T_lo=3.0, T_hi=9000.0)
+def _expand(s0, p, alpha_fixed, T_guess=None):
+    T = T_from_entropy(s0, p, alpha_fixed, T_lo=3.0, T_hi=9000.0, T_guess=T_guess)
     return gas_state(T, p, alpha_fixed)
 
 
@@ -80,9 +94,9 @@ def evaluate_nozzle(
     flow_model: str = "equilibrium",
 ) -> NozzleResult:
     """
-    flow_model: 'equilibrium' (shifting equilibrium) or 'frozen'
-    (composition frozen at the chamber value).  use_dissociation=False
-    forces pure H2 (alpha = 0, frozen).
+    flow_model: 'equilibrium' (shifting equilibrium), 'frozen' (composition frozen
+    at the chamber value) or 'frozen_throat' (equilibrium to the throat, frozen
+    after it).  use_dissociation=False forces pure H2 (alpha = 0, frozen).
     """
     Tc, Pc = chamber.Tc, chamber.Pc
     if not use_dissociation:
@@ -90,34 +104,49 @@ def evaluate_nozzle(
     elif flow_model == "frozen":
         a_fix = alpha_equilibrium(Tc, Pc)
     else:
-        a_fix = None
+        a_fix = None                        # equilibrium up to (at least) the throat
 
     st0 = gas_state(Tc, Pc, a_fix)
     s0, h0 = st0.s, st0.h
+    guess = {"T": Tc}
 
-    def G_of(p):
-        st = _expand(s0, p, a_fix)
+    def G_of(p, afix):
+        st = _expand(s0, p, afix, guess["T"])
+        guess["T"] = st.T
         dh = h0 - st.h
         return st.rho * np.sqrt(max(2.0 * dh, 0.0)), st
 
-    # throat = maximum mass flux
-    r = minimize_scalar(lambda lp: -G_of(Pc * np.exp(lp))[0],
-                        bounds=(np.log(0.3), np.log(0.95)), method="bounded",
-                        options={"xatol": 1e-8})
-    p_t = Pc * float(np.exp(r.x))
-    G_t, st_t = G_of(p_t)
+    # throat = sonic point of the model's own sound speed (max mass flux)
+    def sonic(lp):
+        G, st = G_of(Pc * np.exp(lp), a_fix)
+        return (G / st.rho) ** 2 - st.a_sound ** 2
+
+    lp_t = brentq(sonic, np.log(0.2), np.log(0.9995), xtol=1e-13, rtol=1e-13)
+    p_t = Pc * float(np.exp(lp_t))
+    G_t, st_t = G_of(p_t, a_fix)
+
+    # downstream composition rule
+    a_dn = a_fix
+    if flow_model == "frozen_throat" and use_dissociation:
+        a_dn = st_t.alpha                  # freeze at the throat value
+        guess["T"] = st_t.T
 
     # exit: G*/G_e = epsilon on the supersonic branch
-    f = lambda lp: G_t / G_of(Pc * np.exp(lp))[0] - geom.epsilon
-    lp_e = brentq(f, np.log(1e-7), np.log(p_t) - np.log(Pc) - 1e-9, xtol=1e-12)
+    def f(lp):
+        return G_t / G_of(Pc * np.exp(lp), a_dn)[0] - geom.epsilon
+    guess["T"] = st_t.T
+    lp_e = brentq(f, np.log(1e-7), lp_t - 1e-9, xtol=1e-12)
     pe = Pc * float(np.exp(lp_e))
-    G_e, st_e = G_of(pe)
+    G_e, st_e = G_of(pe, a_dn)
     ue = G_e / st_e.rho
     Me = ue / st_e.a_sound
 
-    Isp_ideal = ue / G0 + pe / (G_e * G0)
+    lam = 1.0
+    if geom.half_angle_deg is not None:
+        lam = 0.5 * (1.0 + np.cos(np.radians(geom.half_angle_deg)))
+    Isp_ideal = lam * ue / G0 + pe / (G_e * G0)
     cstar = Pc / G_t
-    Cf = G_t * ue / Pc + geom.epsilon * pe / Pc
+    Cf = lam * G_t * ue / Pc + geom.epsilon * pe / Pc
     Isp_del = Isp_ideal * geom.eta_noz
     thrust = chamber.mdot * Isp_del * G0 if chamber.mdot is not None else None
 
@@ -133,12 +162,17 @@ def evaluate_nozzle(
     )
 
 
-def compare_flow_models(chamber: ChamberState, geom: NozzleGeometry) -> dict:
-    """Ideal vacuum Isp for equilibrium vs frozen vs pure-H2 expansion."""
+def compare_flow_models(chamber: ChamberState, geom: NozzleGeometry,
+                        include_frozen_throat: bool = False) -> dict:
+    """Ideal vacuum Isp for equilibrium vs frozen vs pure-H2 expansion
+    (optionally also 'frozen_throat', appended LAST so existing printing is unchanged)."""
     out = {}
-    for name, kw in (("equilibrium", dict(flow_model="equilibrium")),
-                     ("frozen", dict(flow_model="frozen")),
-                     ("pure_H2", dict(use_dissociation=False))):
+    cases = [("equilibrium", dict(flow_model="equilibrium")),
+             ("frozen", dict(flow_model="frozen")),
+             ("pure_H2", dict(use_dissociation=False))]
+    if include_frozen_throat:
+        cases.append(("frozen_throat", dict(flow_model="frozen_throat")))
+    for name, kw in cases:
         out[name] = evaluate_nozzle(chamber, geom, **kw).Isp_ideal_vac
     return out
 

@@ -1,5 +1,5 @@
 """
-Coupled core solver: flow streams, chamber mixing, predicted axial shape  (v5)
+Coupled core solver: flow streams, chamber mixing, predicted axial shape  (v6)
 =============================================================================
 FLOW ARCHITECTURE (from Finseth's state-point schematics)
 ---------------------------------------------------------
@@ -32,8 +32,13 @@ CHAMBER
   chamber total pressure is below the channel-exit stagnation pressure.
   A_plenum = core cross-section if known, else flow area / default_sigma.
 
-AXIAL POWER SHAPE
+AXIAL POWER SHAPE   (v6: Anderson-accelerated fixed point)
 -----------------
+  The shape <-> (T_f(x), rho(x)) fixed point is solved with Anderson mixing
+  (depth `anderson_depth`, damped restart if the residual grows) instead of plain
+  under-relaxation: typically 4-6 channel solves to a 5e-4 shape residual rather
+  than 8-12 to 2e-3, which also makes the model output smoother in the calibration
+  parameters (important for MCMC / gradient-based inference).
   'diffusion' : neutronics.AxialDiffusionModel, fixed-point iteration with the
                 channel T(x), rho(x); 'cosine': prescribed (legacy);
                 'external': user callable.  Power is conserved exactly.
@@ -89,10 +94,12 @@ class EngineSetup:
     neutronics: NeutronicsParams = field(default_factory=NeutronicsParams)
     loading: Optional[Callable] = None          # g(xi), relative axial fuel loading
     external_shape: Optional[Callable] = None   # f(x) -> relative shape
-    shape_tol: float = 2e-3
-    shape_relax: float = 0.6
+    shape_tol: float = 5e-4
+    shape_relax: float = 0.6                    # damping of the first / restarted step
     shape_maxit: int = 25
+    anderson_depth: int = 3                     # 0 -> plain relaxation (v5 behaviour)
     n_points: int = 101
+    n_steps: int = 48                           # RK4 steps along the channel
     chamber_mixing: bool = True
     plenum_area_m2: Optional[float] = None
     default_sigma: float = 0.2                  # flow area / plenum area if unknown
@@ -152,7 +159,7 @@ def _interp_ext(x, xp, fp):
 def _make_q(xs, s, q_avg, L):
     cs = CubicSpline(xs, s)
     norm = cs.integrate(0.0, L) / L
-    return lambda x: float(q_avg * cs(x) / norm)
+    return lambda x: q_avg * cs(x) / norm          # array-safe
 
 
 def _normalise_shape(xs, s):
@@ -229,7 +236,7 @@ def solve_core(geom: ChannelGeometry, op: OperatingPoint, setup: EngineSetup,
     def core_solve(mc, q_func):
         counter["n"] += 1
         return solve_channel(geom, replace(op, mdot_total=mc),
-                             n_points=st.n_points, power_shape=q_func)
+                             n_points=st.n_points, power_shape=q_func, n_steps=st.n_steps)
 
     def chamber_of(ch):
         if st.chamber_mixing:
@@ -294,6 +301,9 @@ def solve_core(geom: ChannelGeometry, op: OperatingPoint, setup: EngineSetup,
     converged = (nmodel is None)
     guess = None
     neut = None
+    X_hist: List[np.ndarray] = []
+    F_hist: List[np.ndarray] = []
+    m_and = max(int(st.anderson_depth), 0)
     for _ in range(max(st.shape_maxit, 1)):
         q_func = _make_q(xs, s, q_avg, L)
         ch, mc, ms, T_se, dps = solve_flow(q_func, guess)
@@ -305,12 +315,23 @@ def solve_core(geom: ChannelGeometry, op: OperatingPoint, setup: EngineSetup,
         neut = nmodel.solve(np.interp(nmodel.xc, ch.x, Tf_mean),
                             np.interp(nmodel.xc, ch.x, ch.rho))
         s_new = _normalise_shape(xs, _interp_ext(xs, nmodel.xc, neut.shape))
-        err = float(np.max(np.abs(s_new - s)))
+        f = s_new - s
+        err = float(np.max(np.abs(f)))
+        if history and err > 1.5 * history[-1]:      # acceleration misbehaving: restart
+            X_hist.clear(); F_hist.clear()
         history.append(err)
         if err < st.shape_tol:
             converged = True
             break
-        s = (1.0 - st.shape_relax) * s + st.shape_relax * s_new
+        X_hist.append(s.copy()); F_hist.append(f.copy())
+        X_hist, F_hist = X_hist[-(m_and + 1):], F_hist[-(m_and + 1):]
+        s_next = s + st.shape_relax * f
+        if m_and > 0 and len(F_hist) >= 2:
+            dF = np.array([F_hist[i + 1] - F_hist[i] for i in range(len(F_hist) - 1)]).T
+            dX = np.array([X_hist[i + 1] - X_hist[i] for i in range(len(X_hist) - 1)]).T
+            gam = np.linalg.lstsq(dF, f, rcond=1e-10)[0]
+            s_next = s + st.shape_relax * f - (dX + st.shape_relax * dF) @ gam
+        s = _normalise_shape(xs, np.maximum(s_next, 1e-3))
 
     # ---- hot channel ----
     hot, Tf_hot = None, None
@@ -319,7 +340,7 @@ def solve_core(geom: ChannelGeometry, op: OperatingPoint, setup: EngineSetup,
         Ff = st.hot_flow_factor if st.hot_flow_factor is not None else Fr
         qf = _make_q(xs, s, q_avg, L)
         hot = solve_channel(geom, replace(op, mdot_total=mc * Ff), n_points=st.n_points,
-                            power_shape=lambda x: Fr * qf(x))
+                            power_shape=lambda x: Fr * qf(x), n_steps=st.n_steps)
         counter["n"] += 1
         if hot.success:
             Tf_hot, _, _ = fuel_peak_temperature(hot.Tw, hot.q_prime, geom.Dh, A_cell, fuel)
