@@ -1,0 +1,109 @@
+{
+  "id": "nrx-est",
+  "name": "NRX/EST",
+  "program": "NERVA",
+  "test_date": "1966-02/03",
+  "reference": "Finseth, NASA-CR-184270 (1991): NRX/EST text (pp. 97-108); Table C-1",
+  "page_or_section": "NRX/EST section; Table C-1; App. D pp. D-67 ff.",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1584,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "1584 elements, 132 cm core. First NERVA 'breadboard' engine system: NRX-A4 reactor + turbopump + nozzle in flight functional arrangement. Pressure vessel 203.2 cm long x 127 cm diameter."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite",
+    "coating": "NbC (hot-end upgraded)",
+    "moderator": "graphite",
+    "reflector": "Be (inner graphite reflector still present)",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. ~176 kg enriched U. Hot-end coatings upgraded relative to earlier NRX."
+  },
+  "operating_points": [
+    {
+      "name": "Table C-1 average (11 starts)",
+      "power_MW": {
+        "value": 1144.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 average full power."
+      },
+      "mdot_kg_s": {
+        "value": 39.3,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 4047000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2400.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lists >2400 K (lower bound)."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2292.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1. Held \u22652222 K (4000 R) and \u22652306 K (4150 R) for portions of the runs."
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "NOT in Finseth for this reactor; cold-inlet default used by ROM"
+      },
+      "duration_s": 830.0,
+      "Isp_s": {
+        "value": 841.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lower bound (>841 s)."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "11 starts over 5 test days (3 Feb \u2013 25 Mar 1966). Bootstrap startup demonstrated 10 times. Hot-bleed cycle. Energy-closure outlier in Table C-1 (~1.16 vs ~0.96 mean) \u2014 useful for discrepancy modeling."
+      }
+    }
+  ],
+  "notes": "First integrated NERVA breadboard engine (reactor + TPA + nozzle in flight arrangement). Significant milestone for system-level control, bootstrap, and hot-bleed operation. Corrosion and flow-oscillation data still relevant for discrepancy terms.",
+  "data_quality": "high",
+  "extras": {}
+}

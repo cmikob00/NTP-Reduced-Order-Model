@@ -1,0 +1,103 @@
+{
+  "id": "nrx-a2",
+  "name": "NRX-A2",
+  "program": "NERVA",
+  "test_date": "1964-09-24",
+  "reference": "Finseth, NASA-CR-184270 (1991): NRX A2 text (pp. 90-94); Table C-1; WANL post-test reports",
+  "page_or_section": "NRX A2 section; Table C-1",
+  "geometry": {
+    "core_diameter_m": 0.88,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 1626,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "1626 fueled elements forming 132 cm cylinder. Closely resembled KIWI-B4E but used distributed peripheral lateral support (no hot-end seal). First NERVA reactor tested at full power by WANL. Peripheral NbC coating not yet applied (introduced on A3 after A2 corrosion observations)."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (pyrocarbon-coated UC2 beads)",
+    "coating": "NbC (channel liners; external periphery coating not yet present)",
+    "moderator": "graphite",
+    "reflector": "Be (with graphite inner barrel)",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. First substantial coated-particle fuel demonstration in a full-power NERVA reactor. Peripheral surface corrosion observed post-test led to external NbC coating on later NRX cores."
+  },
+  "operating_points": [
+    {
+      "name": "full-power hold (24 Sep 1964)",
+      "power_MW": {
+        "value": 1096.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 / Finseth text. Peak full-power hold ~40 s; several intermediate holds (51 %, 84 %, 93-98 %) during the run. Total time above ~50 % power ~6 min."
+      },
+      "mdot_kg_s": {
+        "value": 34.3,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 4006000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (4006 kPa)."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2229.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 / contemporaneous summaries. Fuel-exit gas temperature."
+      },
+      "T_chamber_K": {
+        "value": 2119.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 chamber temperature."
+      },
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Standard Rover/NERVA core-inlet assumption used across cards."
+      },
+      "duration_s": 40.0,
+      "Isp_s": {
+        "value": 811.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum specific impulse (Finseth convention)."
+      },
+      "streams": [],
+      "extras": {}
+    }
+  ],
+  "notes": "First NERVA reactor to reach full power (WANL). Geometry and fuel form essentially the same family as later NRX reactors. Short full-power hold (~40 s). Peripheral corrosion observed after test; external NbC coating introduced on NRX-A3. Lower-confidence data point relative to longer-duration NRX-A5/A6 runs.",
+  "data_quality": "medium-high"
+}

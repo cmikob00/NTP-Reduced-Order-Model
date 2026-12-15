@@ -1,0 +1,109 @@
+{
+  "id": "nf-1",
+  "name": "NF-1 (Nuclear Furnace)",
+  "program": "Rover",
+  "test_date": "1972-06/07",
+  "reference": "Finseth, NASA-CR-184270 (1991): Nuclear Furnace NF-1 text (pp. 83-94); Table C-1; Fig. 42 state point",
+  "page_or_section": "NUCLEAR FURNACE, NF-1 section; Table C-1; App. D pp. D-52 ff.",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": 49,
+    "n_channels_total": 893,
+    "element_flat_to_flat_m": 0.01910,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.0025,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "NOT a propulsion reactor: 49 water-moderated test cells in a reusable Be-reflected assembly. 47 cells held one composite hex element each (19.10 mm flat-to-flat, 19 x 2.5 mm channels, 1.32 m long); 2 cells held 7-element clusters of single-hole pure (U,Zr)C carbide (5.5 mm flat, 3.05 mm hole, 0.64 m long). n_channels_total above counts only the 47 composite elements for ROM use."
+    }
+  },
+  "materials": {
+    "fuel_form": "(U,Zr)C-graphite composite (47 cells) and pure (U,Zr)C carbide (2 cells)",
+    "coating": "ZrC (composite surfaces including channels)",
+    "moderator": "water (two-pass between aluminum cell tubes)",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. Composite: continuous UC-ZrC network + graphite network. Carbide: substoichiometric C/metal 0.85-0.93. First nuclear test of both advanced fuel forms."
+  },
+  "operating_points": [
+    {
+      "name": "full-power holds (Jun-Jul 1972)",
+      "power_MW": {
+        "value": 44.0,
+        "sigma": 2.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 / text. 4 full-power holds, total 108.8 min at 44 MW."
+      },
+      "mdot_kg_s": {
+        "value": 1.7,
+        "sigma": 0.1,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Design / Table C-1 hydrogen flow. Separate water moderator flow 22.7 kg/s (not propellant)."
+      },
+      "chamber_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": "State-point schematic (Fig. 42) has mixed-mean ~450 psi class; not used as chamber pressure for a nozzle."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 4.76e6,
+        "sigma": 0.3e6,
+        "plus": null,
+        "minus": null,
+        "source": "digitized",
+        "notes": "Fig. 42 H2 cell inlet ~690 psi (~4.76 MPa)."
+      },
+      "T_exit_gas_K": {
+        "value": 2444.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Average fuel-exit gas 2444 K. 121.1 min above 2222 K. Matrix up to ~2500 K."
+      },
+      "T_chamber_K": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": "Not a propulsion chamber; effluent water-quenched."
+      },
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Cold-inlet default (Fig. 42 shows cold H2 into cells)."
+      },
+      "duration_s": 6528.0,
+      "Isp_s": {
+        "value": 849.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum metric in parentheses (based on 2444 K exit)."
+      },
+      "streams": [],
+      "extras": {
+        "note": "Peak average fuel power density 4500-5000 MW/m3. Composite corrosion better than Phoebus-type graphite; radiation damage still an issue. Carbide cracked as expected (low k) but no mm-scale fragmentation. Effluent Cleanup System demonstrated."
+      }
+    }
+  ],
+  "notes": "Last Rover nuclear test. Fuels test bed, not an engine. Water-moderated, Be-reflected, 49-cell reusable concept (never reused due to program cancellation). Best open data point for (U,Zr)C composite and pure carbide under hydrogen at ~2444 K. Use for fuel/coating discrepancy terms, not full-engine closure.",
+  "data_quality": "medium-high",
+  "extras": {
+    "role": "fuels test reactor",
+    "moderator_fluid": "water"
+  }
+}
