@@ -1,0 +1,217 @@
+{
+  "summary": {
+    "upstream_heating": {
+      "mean": 0.040217168783948855,
+      "std": 0.004141669148745985,
+      "p05": 0.03293802474570942,
+      "p50": 0.039557787170475985,
+      "p95": 0.0463464695194222
+    },
+    "log_h_mult": {
+      "mean": 0.9665993651408534,
+      "std": 0.1971807124734205,
+      "p05": 0.6934572435693422,
+      "p50": 0.9574808745742232,
+      "p95": 1.355173597692925
+    },
+    "log_f_mult": {
+      "mean": 1.021684583279381,
+      "std": 0.1437202626599115,
+      "p05": 0.8142040812820086,
+      "p50": 1.0292726924998372,
+      "p95": 1.2645015877289714
+    },
+    "K_inlet": {
+      "mean": 0.3764419820513344,
+      "std": 0.5347420181614412,
+      "p05": 0.03258004921361066,
+      "p50": 0.21555625468955383,
+      "p95": 1.3621484875709058
+    },
+    "bypass_scale": {
+      "mean": 0.9969671121464898,
+      "std": 0.06723669635852922,
+      "p05": 0.9037728414541596,
+      "p50": 0.9989093166204022,
+      "p95": 1.1140126475628807
+    },
+    "log_sigma_T_exit": {
+      "mean": 71.05840316566483,
+      "std": 14.51303087095352,
+      "p05": 50.2496338803054,
+      "p50": 68.49773391901822,
+      "p95": 93.30637986614981
+    },
+    "log_sigma_T_ch": {
+      "mean": 133.8139827600484,
+      "std": 22.069345868226538,
+      "p05": 97.10766628265179,
+      "p50": 131.52627105987244,
+      "p95": 174.92982277864274
+    },
+    "log_sigma_P_MPa": {
+      "mean": 0.4759949150750833,
+      "std": 0.0825177704542423,
+      "p05": 0.3406988855939421,
+      "p50": 0.4741872565826385,
+      "p95": 0.6335712790888461
+    },
+    "h_mult": {
+      "mean": 0.9665993651408534,
+      "std": 0.1971807124734205,
+      "p05": 0.6934572435693422,
+      "p50": 0.9574808745742232,
+      "p95": 1.355173597692925
+    },
+    "f_mult": {
+      "mean": 1.021684583279381,
+      "std": 0.1437202626599115,
+      "p05": 0.8142040812820086,
+      "p50": 1.0292726924998372,
+      "p95": 1.2645015877289714
+    },
+    "sigma_T_exit": {
+      "mean": 71.05840316566483,
+      "std": 14.51303087095352,
+      "p05": 50.2496338803054,
+      "p50": 68.49773391901822,
+      "p95": 93.30637986614981
+    },
+    "sigma_T_ch": {
+      "mean": 133.8139827600484,
+      "std": 22.069345868226538,
+      "p05": 97.10766628265179,
+      "p50": 131.52627105987244,
+      "p95": 174.92982277864274
+    },
+    "sigma_P_MPa": {
+      "mean": 0.4759949150750833,
+      "std": 0.0825177704542423,
+      "p05": 0.3406988855939421,
+      "p50": 0.4741872565826385,
+      "p95": 0.6335712790888461
+    },
+    "method": "MAP_Laplace",
+    "map_physical": {
+      "upstream_heating": 0.03940937746240439,
+      "log_h_mult": 0.9450705479256322,
+      "log_f_mult": 1.0341170366023305,
+      "K_inlet": 0.23790091174819816,
+      "bypass_scale": 0.9850253142851189,
+      "log_sigma_T_exit": 71.39734197339001,
+      "log_sigma_T_ch": 132.13810916523462,
+      "log_sigma_P_MPa": 0.47848368128326857,
+      "h_mult": 0.9450705479256322,
+      "f_mult": 1.0341170366023305,
+      "sigma_T_exit": 71.39734197339001,
+      "sigma_T_ch": 132.13810916523462,
+      "sigma_P_MPa": 0.47848368128326857
+    }
+  },
+  "sensitivity": {
+    "T_exit_K": {
+      "upstream_heating": -0.9924812030075187,
+      "h_mult": 0.06466165413533834,
+      "f_mult": 0.1413533834586466,
+      "K_inlet": -0.009022556390977442,
+      "bypass_scale": -0.41353383458646614
+    },
+    "Isp_delivered_s": {
+      "upstream_heating": -0.9954887218045112,
+      "h_mult": 0.07368421052631578,
+      "f_mult": 0.16541353383458643,
+      "K_inlet": 0.022556390977443608,
+      "bypass_scale": -0.4481203007518797
+    },
+    "thrust_kN": {
+      "upstream_heating": -0.9954887218045112,
+      "h_mult": 0.07368421052631578,
+      "f_mult": 0.16541353383458643,
+      "K_inlet": 0.022556390977443608,
+      "bypass_scale": -0.4481203007518797
+    },
+    "P_chamber_MPa": {
+      "upstream_heating": 0.2150375939849624,
+      "h_mult": -0.12481203007518797,
+      "f_mult": -0.9924812030075187,
+      "K_inlet": -0.08120300751879699,
+      "bypass_scale": 0.19849624060150375
+    }
+  },
+  "config": {
+    "n_walkers": 24,
+    "n_burn": 80,
+    "n_steps": 200,
+    "thin": 2,
+    "seed": 42
+  },
+  "parameter_specs": [
+    {
+      "name": "upstream_heating",
+      "description": "Fraction of reactor power to upstream / non-fuel heating",
+      "role": "physics",
+      "physical_low": 0.0,
+      "physical_high": 0.12
+    },
+    {
+      "name": "log_h_mult",
+      "description": "Heat-transfer coefficient multiplier",
+      "role": "physics",
+      "physical_low": 0.4,
+      "physical_high": 2.5
+    },
+    {
+      "name": "log_f_mult",
+      "description": "Friction factor multiplier",
+      "role": "physics",
+      "physical_low": 0.4,
+      "physical_high": 2.5
+    },
+    {
+      "name": "K_inlet",
+      "description": "Inlet orifice / jet loss coefficient",
+      "role": "physics",
+      "physical_low": 0.0,
+      "physical_high": 8.0
+    },
+    {
+      "name": "bypass_scale",
+      "description": "Scale factor on energy-balance-inferred cool bypass",
+      "role": "physics",
+      "physical_low": 0.4,
+      "physical_high": 1.8
+    },
+    {
+      "name": "log_sigma_T_exit",
+      "description": "Residual std on T_exit [K] (model discrepancy + data)",
+      "role": "noise",
+      "physical_low": 10.0,
+      "physical_high": 250.0
+    },
+    {
+      "name": "log_sigma_T_ch",
+      "description": "Residual std on T_chamber [K]",
+      "role": "noise",
+      "physical_low": 15.0,
+      "physical_high": 300.0
+    },
+    {
+      "name": "log_sigma_P_MPa",
+      "description": "Residual std on chamber pressure [MPa]",
+      "role": "noise",
+      "physical_low": 0.05,
+      "physical_high": 2.0
+    }
+  ],
+  "cards": [
+    "pewee-1",
+    "nrx-a6",
+    "nrx-a5",
+    "nrx-est",
+    "phoebus-1a",
+    "phoebus-1b",
+    "phoebus-2a",
+    "xe-prime",
+    "kiwi-b4e"
+  ]
+}
