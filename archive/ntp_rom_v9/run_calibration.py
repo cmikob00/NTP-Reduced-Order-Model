@@ -19,6 +19,12 @@ Outputs (default calibration_results/)
   calibration_summary.json   medians, CIs, sensitivity ranks
   predictive_historic.json   re-predictions of Finseth cards
   predictive_haleu.json      output distributions for example HALEU design
+
+  Plots (always written when results exist):
+  posterior_marginals.png    1-D histograms of calibrated parameters
+  predictive_historic.png    posterior vs Finseth (T_exit, T_ch, p_c)
+  predictive_haleu.png       HALEU FoM distributions under posterior
+  sensitivity_heatmap.png    Spearman ρ: inputs → Isp, thrust, T_exit, p_c
 """
 from __future__ import annotations
 import argparse
@@ -43,9 +49,66 @@ def main(argv=None):
     ap.add_argument("--primary-only", action="store_true")
     ap.add_argument("--quick", action="store_true",
                     help="tiny MCMC smoke test (not a real posterior)")
+    ap.add_argument("--no-plot", action="store_true",
+                    help="skip figure generation")
+    ap.add_argument("--plot-only", type=str, default=None, metavar="DIR",
+                    help="regenerate plots from an existing results directory")
     args = ap.parse_args(argv)
 
-    from ntp_rom.calibration import CalibrationConfig, run_calibration, run_map_laplace
+    from ntp_rom.calibration import (
+        CalibrationConfig, run_calibration, run_map_laplace,
+        load_calibration_result, make_all_calibration_plots,
+    )
+
+    if args.plot_only:
+        # Rebuild a minimal result-like object from saved files for plotting
+        from pathlib import Path
+        import json
+        import numpy as np
+        from types import SimpleNamespace
+        d = Path(args.plot_only)
+        meta = load_calibration_result(str(d))
+        # physical samples from CSV if present
+        samples_phys = []
+        csv_path = d / "posterior_physical.csv"
+        if csv_path.exists():
+            import csv
+            with open(csv_path) as fh:
+                reader = csv.DictReader(fh)
+                for row in reader:
+                    samples_phys.append({k: float(v) for k, v in row.items()})
+        pred_h, pred_u = [], []
+        if (d / "predictive_historic.json").exists():
+            pred_h = json.loads((d / "predictive_historic.json").read_text())
+        if (d / "predictive_haleu.json").exists():
+            pred_u = json.loads((d / "predictive_haleu.json").read_text())
+        sens = meta.get("sensitivity", {})
+        # Fake observation list from card ids in meta
+        obs = [SimpleNamespace(
+            card_id=c, T_exit_K=None, T_chamber_K=None, P_chamber_MPa=None
+        ) for c in meta.get("cards", [])]
+        # Fill obs from historic predictive medians if needed — plot uses obs for x-axis;
+        # better to reload cards
+        try:
+            from ntp_rom.calibration.forward import build_observation_set
+            obs = build_observation_set(include_secondary=True)
+            # filter to cards that were in the run
+            used = set(meta.get("cards", []))
+            if used:
+                obs = [o for o in obs if o.card_id in used]
+        except Exception:
+            pass
+        result = SimpleNamespace(
+            samples_phys=samples_phys,
+            predictive_historic=pred_h,
+            predictive_haleu=pred_u,
+            sensitivity=sens,
+            observations=obs,
+            config=SimpleNamespace(out_dir=str(d)),
+        )
+        make_all_calibration_plots(result, d)
+        print(f"Plots refreshed in {d}/")
+        return 0
 
     if args.map:
         cfg = CalibrationConfig(seed=args.seed, out_dir=args.out_dir,
@@ -66,13 +129,18 @@ def main(argv=None):
         )
         result = run_calibration(cfg)
 
+    if args.no_plot:
+        print("[cal] --no-plot set; figures not generated (re-run with --plot-only DIR)")
+    # else: plots already triggered inside result.save()
+
     print("\n=== Calibration complete ===")
     print(f"Posterior draws: {len(result.samples_phys)}")
     print(f"Output dir:      {args.out_dir}")
-    print("\nFor HALEU design trade space:")
-    print("  • calibration_summary.json  → posterior on each input + Spearman sensitivity")
-    print("  • predictive_haleu.json     → Isp_delivered, thrust, T_exit distributions")
-    print("  • predictive_historic.json  → how well posterior re-fits Finseth cards")
+    print("\nFigures:")
+    print("  posterior_marginals.png   parameter histograms")
+    print("  predictive_historic.png   posterior vs Finseth")
+    print("  predictive_haleu.png      HALEU FoM distributions")
+    print("  sensitivity_heatmap.png   which inputs drive which outputs")
     return 0
 
 

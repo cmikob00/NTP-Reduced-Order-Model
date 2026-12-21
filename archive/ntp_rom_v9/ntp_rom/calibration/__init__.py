@@ -6,3 +6,4 @@ from .pipeline import (
     load_calibration_result,
 )
 from .parameters import ParameterSpec
+from .plots import make_all_calibration_plots

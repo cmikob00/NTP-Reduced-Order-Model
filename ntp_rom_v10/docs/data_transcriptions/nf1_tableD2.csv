@@ -1,0 +1,18 @@
+# NF-1 Table D-2 "NF-1 hydrogen system state points at end of full power hold" (Finseth App. D p. D-53, from LA-5189-MS)
+# units: MW, lbm/s, deg R, psia, psi.  (a) EP-III reflector not at equilibrium; inlet manifold temp (b) cart venturi RTD, (c) manifold TC
+quantity,EP-II_AT12,EP-III_AT6,EP-IV_AT10,EP-V_AT5
+thermal_power_MW,44.1,44.0,43.5,44.5
+core_fuel_cell_flow_lbs,2.41,2.43,2.38,2.40
+periphery_flow_lbs,1.09,1.06,1.07,1.06
+total_flow_lbs,3.60,3.60,3.56,3.57
+inlet_manifold_T_RTD_R,508,545,484,491
+inlet_manifold_T_TC_R,497,537,476,483
+inlet_manifold_p_psia,724,715,715,713
+reflector_inlet_T_R,502,541,482,486
+reflector_inlet_p_psia,717,709,709,707
+reflector_dp_psi,19.0,24.3,18.6,18.7
+core_inlet_T_R,622,635,606,612
+core_inlet_p_psia,695,680,687,684
+core_outlet_p_psia,468,447,469,460
+core_dp_psi,228,233,218,224
+periphery_bypass_exit_T_R,660,656,658,669

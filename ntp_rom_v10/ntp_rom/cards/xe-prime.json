@@ -1,0 +1,622 @@
+{
+  "id": "xe-prime",
+  "name": "XE-Prime",
+  "program": "NERVA",
+  "test_date": "1968-12 to 1969-09",
+  "reference": "Finseth, NASA-CR-184270 (1991): XE-PRIME text (pp. 112-127); Table C-1",
+  "page_or_section": "XE-PRIME section; Table C-1; App. D pp. D-102 ff.",
+  "geometry": {
+    "core_diameter_m": null,
+    "core_length_m": 1.32,
+    "n_fuel_elements": null,
+    "n_channels_total": null,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00254,
+    "heated_length_m": 1.32,
+    "extras": {
+      "notes": "Flight-type close-coupled engine configuration (hot-bleed cycle). Used NRX-A5 type fuel. Exact element count not stated in Finseth summary; geometry otherwise NRX-class."
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite (NRX-A5 type)",
+    "coating": "NbC",
+    "moderator": "graphite",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "Enrichment assumed. Hot-bleed bootstrap cycle demonstrated in flight-like arrangement."
+  },
+  "operating_points": [
+    {
+      "name": "Table C-1 average (28 starts)",
+      "power_MW": {
+        "value": 1137.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 average full power."
+      },
+      "mdot_kg_s": {
+        "value": 32.8,
+        "sigma": 0.5,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3806000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 (>2400 kPa); engine rating 3861 kPa (560 psia)."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": null,
+        "sigma": null,
+        "plus": null,
+        "minus": null,
+        "source": "not reported",
+        "notes": ""
+      },
+      "T_exit_gas_K": {
+        "value": 2400.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "v10.1: Table C-1 '>2400 K' = lower bound",
+        "censored": "lower"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2267.0,
+        "sigma": 40.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "NOT in Finseth for this reactor; cold-inlet default used by ROM"
+      },
+      "duration_s": 1680.0,
+      "Isp_s": {
+        "value": 841.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 lower bound (>841 s)."
+      },
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "28 separate startups. Demonstrated hot-bleed bootstrap, multiple restart capability, and flight-type close-coupled propellant feed system. Longest cumulative operation of any NERVA engine system."
+      }
+    },
+    {
+      "name": "hold point EP-5C 39200 (204 MW) (v10.1)",
+      "power_MW": {
+        "value": 204.0,
+        "sigma": 6.12,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 13.244897204,
+        "sigma": 0.26489794408,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 1041108.351268368,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 1365161.944047264,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1087.2222222222222,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 60.55555555555556,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-5C 39200",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-5C 38630 (284 MW) (v10.1)",
+      "power_MW": {
+        "value": 284.0,
+        "sigma": 8.52,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 14.923188973,
+        "sigma": 0.29846377946,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 1323793.400288256,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 1654741.7503603199,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1326.6666666666667,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 68.88888888888889,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-5C 38630",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-8A 57015 (430 MW) (v10.1)",
+      "power_MW": {
+        "value": 430.0,
+        "sigma": 12.9,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 22.861055448000002,
+        "sigma": 0.45722110896,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2054637.673364064,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 2537270.683885824,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1343.3333333333335,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 72.22222222222223,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-8A 57015",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-5C 38690 (454 MW) (v10.1)",
+      "power_MW": {
+        "value": 454.0,
+        "sigma": 13.62,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 17.644743193,
+        "sigma": 0.35289486386,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 1799531.6535168479,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 2261480.392159104,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1737.7777777777778,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 93.8888888888889,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-5C 38690",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-9A 60550 (589 MW) (v10.1)",
+      "power_MW": {
+        "value": 589.0,
+        "sigma": 17.669999999999998,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 17.23651006,
+        "sigma": 0.34473020120000003,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2047742.916070896,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 2592428.742231168,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2263.888888888889,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 127.22222222222223,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-9A 60550",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-5C 38830 (644 MW) (v10.1)",
+      "power_MW": {
+        "value": 644.0,
+        "sigma": 19.32,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 21.137404442,
+        "sigma": 0.42274808884000004,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2323533.207797616,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 2937166.606889568,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2024.4444444444446,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 110.0,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-5C 38830",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-5C 38858 (821 MW) (v10.1)",
+      "power_MW": {
+        "value": 821.0,
+        "sigma": 24.63,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 25.809405853,
+        "sigma": 0.51618811706,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2895798.06313056,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 3654221.3653790397,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2111.1111111111113,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 113.33333333333334,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-5C 38858",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    },
+    {
+      "name": "hold point EP-5C 38935 (1137 MW) (v10.1)",
+      "power_MW": {
+        "value": 1137.0,
+        "sigma": 34.11,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "App. D hold-point table (RN-S-0510)"
+      },
+      "mdot_kg_s": {
+        "value": 32.840087588,
+        "sigma": 0.6568017517600001,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "CORE-INLET flow (pump flow minus dome diluent bleed to the turbine)"
+      },
+      "chamber_pressure_Pa": {
+        "value": 3812800.783121904,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber pressure"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 4784961.561458591,
+        "sigma": 34473.78646584,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet pressure"
+      },
+      "T_exit_gas_K": null,
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 2277.777777777778,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "nozzle chamber temperature"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 122.22222222222223,
+        "sigma": 3.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "measured core-inlet temperature"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "test": "EP-5C 38935",
+        "flow_architecture": "hot bleed (~2.6 % of core flow) taken after the core; dome diluent bleed to the turbine does not enter the core"
+      }
+    }
+  ],
+  "notes": "Closest approach to a flight engine configuration in the entire Rover/NERVA program. Engine rating 1140 MW / 560 psia / 4090 R. Extensive restart and control-mode testing. | v10.1: 8 App. D steady hold points (204-1137 MW) with measured core-inlet flow, p and T are the calibration data; Table C-1 average kept for reference.  Core flow = pump flow minus the dome diluent bleed (5.42 lb/s at 1137 MW) that goes to the turbine.",
+  "data_quality": "medium-high",
+  "extras": {}
+}

@@ -101,6 +101,12 @@ class CalibrationResult:
         if self.predictive_haleu:
             with open(out / "predictive_haleu.json", "w") as fh:
                 json.dump(self.predictive_haleu, fh, indent=2, default=str)
+        # Diagnostic figures
+        try:
+            from .plots import make_all_calibration_plots
+            make_all_calibration_plots(self, out)
+        except Exception as e:
+            print(f"[cal] plot generation skipped: {e}")
         return out
 
 
