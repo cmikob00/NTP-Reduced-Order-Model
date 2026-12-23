@@ -1,0 +1,187 @@
+{
+  "id": "rd-0410",
+  "name": "RD-0410 (11B91)",
+  "program": "Soviet NRE",
+  "test_date": "1978-1980s",
+  "reference": "Zakirov & Pavshook, Tsinghua Sci. Technol. 12(3) 2007; open Russian secondary literature (KBKhA, Semipalatinsk test summaries); Wikipedia/Astronautix compilations cross-checked",
+  "page_or_section": "Table 1 (Zakirov); reactor test chronology",
+  "geometry": {
+    "core_diameter_m": 0.50,
+    "core_length_m": 0.80,
+    "n_fuel_elements": 37,
+    "n_channels_total": 1400,
+    "element_flat_to_flat_m": null,
+    "n_channels_per_element": null,
+    "channel_Dh_m": 0.0030,
+    "heated_length_m": 0.80,
+    "extras": {
+      "notes": "EFFECTIVE hex-channel equivalent for the ROM only. Real hardware: 37 rod-type fuel assemblies of twisted-ribbon ternary carbide in a ZrH moderator block (core ~0.5 m diam x 0.8 m). n_channels_total=1400 and Dh=3.0 mm chosen so design-point exit Mach stays well below 1 while preserving order-of-magnitude power density and flow area. Do NOT treat these as measured hardware dimensions. Engine overall ~3.5-3.7 m x 1.2-1.6 m."
+    }
+  },
+  "materials": {
+    "fuel_form": "ternary carbide twisted-ribbon ((U,Nb,Zr)C or UC-ZrC-NbC / UC-ZrC-C)",
+    "coating": "none (carbide itself); hexane additive (~1%) to limit H2-carbide reaction",
+    "moderator": "ZrH (zirconium hydride), propellant-cooled",
+    "reflector": "Be",
+    "enrichment_wt_pct": 90.0,
+    "notes": "Enrichment ~90% (reported). Moderator kept cool (<~800 C) by flowing H2 first through reflector/moderator, then through fuel. High surface-to-volume twisted-ribbon geometry (claimed ~2.6x NERVA)."
+  },
+  "operating_points": [
+    {
+      "name": "design / rated point (literature)",
+      "power_MW": {
+        "value": 196.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Design thermal power (Zakirov Table 1; multiple secondary sources)."
+      },
+      "mdot_kg_s": {
+        "value": 4.0,
+        "sigma": 0.3,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "~4 kg/s H2 + hexane (Zakirov). Consistent with 35.3 kN / 910 s."
+      },
+      "chamber_pressure_Pa": {
+        "value": 7000000.0,
+        "sigma": 500000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "70 x 10^5 Pa = 7 MPa (Zakirov Table 1)."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 8750000.0,
+        "sigma": 500000.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "1.25 x chamber (no inlet pressure in source)."
+      },
+      "T_exit_gas_K": {
+        "value": 3000.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Design core outlet temperature 3000 K (Zakirov). Some sources cite 3100 K capability from IVG-1 fuel-assembly tests."
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 3000.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Heterogeneous design: moderator cooled first, so chamber ≈ fuel-exit (no large cold bypass like Pewee single-pass)."
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "NOT in source; cold-inlet default used by ROM."
+      },
+      "duration_s": 3600.0,
+      "Isp_s": {
+        "value": 910.0,
+        "sigma": 15.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Design vacuum Isp ~900-910 s (Zakirov ~900; other sources 910). IVG-1 assembly tests implied ~925 s at 3100 K."
+      },
+      "thrust_N": {
+        "value": 35280.0,
+        "sigma": 500.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "35.28 kN (3.59 tf) vacuum."
+      },
+      "streams": [],
+      "extras": {
+        "note": "Design point. Actual integrated reactor power runs reached only ~1/3 of design power (see next point). Fuel-assembly tests in IVG-1 separately demonstrated 3100 K / 925 s class."
+      }
+    },
+    {
+      "name": "highest reported hot tests (1978-early 1980s)",
+      "power_MW": {
+        "value": 63.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "1978 series: 24 → 33 → 42 MW (H2 to 2630 K). Early 1980s prototypes: up to 62-63 MW, ~2500 K."
+      },
+      "mdot_kg_s": {
+        "value": 1.5,
+        "sigma": 0.4,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Not published for partial-power runs; scaled ~linearly from design (4 kg/s at 196 MW) as a placeholder."
+      },
+      "chamber_pressure_Pa": {
+        "value": 3500000.0,
+        "sigma": 1000000.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Not published; rough scale from design."
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 4375000.0,
+        "sigma": 1000000.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "1.25 x assumed chamber."
+      },
+      "T_exit_gas_K": {
+        "value": 2630.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "2630 K at 42 MW (Aug 1978); ~2500 K at 62-63 MW."
+      },
+      "T_chamber_K": {
+        "value": 2630.0,
+        "sigma": 50.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "T_core_inlet_K": {
+        "value": 128.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "Cold-inlet default."
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [],
+      "extras": {
+        "note": "Partial-power demonstration only. Full design power (196 MW) was never reached in the integrated reactor tests that are publicly described. mdot and pressure are assumed placeholders."
+      }
+    }
+  ],
+  "notes": "Only non-U.S. NTP system with substantial ground-test pedigree. Heterogeneous ZrH-moderated carbide core is architecturally orthogonal to Rover/NERVA graphite hex elements — valuable out-of-family constraint for Bayesian discrepancy / transferability studies. Design point is well documented; achieved integrated power was lower. Separate IVG-1 fuel-assembly tests reached 3100 K. Geometry fields are EFFECTIVE equivalents for the 1-D channel ROM; real hardware is twisted-ribbon assemblies, not 19-hole hexes.",
+  "data_quality": "medium",
+  "extras": {
+    "architecture": "heterogeneous, moderator-first cooling, twisted-ribbon carbide",
+    "enrichment": "~90% HEU",
+    "engine_mass_kg": 2000,
+    "geometry_note": "n_channels_total and channel_Dh_m are effective ROM parameters, not measured hardware"
+  }
+}

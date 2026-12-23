@@ -1,0 +1,951 @@
+{
+  "id": "pewee-1",
+  "name": "Pewee-1",
+  "program": "Rover",
+  "test_date": "1968-11/12",
+  "reference": "Finseth, NASA-CR-184270 (1991): Pewee-1 text, Fig. 37 state point, Table C-1",
+  "page_or_section": "Pewee 1 section; Fig. 37; Table C-1; App. D p. D-50",
+  "geometry": {
+    "core_diameter_m": 0.5334,
+    "core_length_m": null,
+    "n_fuel_elements": 402,
+    "n_channels_total": 7554,
+    "element_flat_to_flat_m": 0.01905,
+    "n_channels_per_element": 19,
+    "channel_Dh_m": 0.00279,
+    "heated_length_m": 0.889,
+    "extras": {
+      "notes": "390 nineteen-hole + 12 twelve-hole elements (reported); channel 0.279 cm (reported); flat-to-flat 1.905 cm is the Rover-standard hex (assumed for Pewee); heated length 88.9 cm ASSUMED (35 in core class) -- not stated for Pewee"
+    }
+  },
+  "materials": {
+    "fuel_form": "graphite composite",
+    "coating": "NbC (some ZrC), Mo overcoat",
+    "moderator": "ZrH sleeves around tie rods",
+    "reflector": "Be",
+    "enrichment_wt_pct": 93.0,
+    "notes": "critical mass 36.4 kg U (reported); enrichment 93% ASSUMED"
+  },
+  "operating_points": [
+    {
+      "name": "design state point (Fig. 37)",
+      "power_MW": {
+        "value": 507.0,
+        "sigma": 10.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "'POWER ~ 507 MW' on state point"
+      },
+      "mdot_kg_s": {
+        "value": 18.59728717,
+        "sigma": 0.2,
+        "plus": null,
+        "minus": null,
+        "source": "derived",
+        "notes": "41.0 lb/s = 18.6 kg/s total hydrogen"
+      },
+      "chamber_pressure_Pa": {
+        "value": 4281644.278953,
+        "sigma": 50000.0,
+        "plus": null,
+        "minus": null,
+        "source": "derived",
+        "notes": "621 psia (4275 kPa in text)"
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 5557174.378157999,
+        "sigma": 50000.0,
+        "plus": null,
+        "minus": null,
+        "source": "derived",
+        "notes": "806 psia"
+      },
+      "T_exit_gas_K": {
+        "value": 2555.5555555555557,
+        "sigma": 25.0,
+        "plus": null,
+        "minus": null,
+        "source": "derived",
+        "notes": "fuel exit, core stream, 4600 R = 2556 K"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1836.6666666666667,
+        "sigma": 25.0,
+        "plus": null,
+        "minus": null,
+        "source": "derived",
+        "notes": "mixed nozzle chamber, 3306 R (text: 1833 K)"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 127.77777777777779,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "derived",
+        "notes": "230 R"
+      },
+      "duration_s": 2400.0,
+      "Isp_s": {
+        "value": 865.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table C-1 ideal vacuum Isp (avg run)"
+      },
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 4.535923700000001,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 260.55555555555554,
+          "source": "reported",
+          "notes": "split upstream of reactor; discharges into nozzle chamber"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 1.2882023308,
+          "T_in_K": 127.77777777777779,
+          "T_out_K": 260.55555555555554,
+          "source": "reported",
+          "notes": "core-periphery flow"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.5352389966,
+          "T_in_K": 127.77777777777779,
+          "T_out_K": 191.66666666666669,
+          "source": "reported",
+          "notes": "core-periphery flow"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.1088621688,
+          "T_in_K": 127.77777777777779,
+          "T_out_K": 232.22222222222223,
+          "source": "reported",
+          "notes": ""
+        }
+      ],
+      "extras": {
+        "core_stream_mdot_kg_s": 12.1290599738,
+        "note": "core 26.74 + tie 10.0 + slat 2.84 + annulus 1.18 + MI 0.24 = 41.0 lb/s"
+      }
+    },
+    {
+      "name": "achieved average, 3 starts (Table C-1)",
+      "power_MW": {
+        "value": 503.0,
+        "sigma": 15.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "mdot_kg_s": {
+        "value": 18.8,
+        "sigma": 0.3,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "chamber_pressure_Pa": {
+        "value": 4344000.0,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": ""
+      },
+      "core_inlet_pressure_Pa": {
+        "value": 5557174.378157999,
+        "sigma": 100000.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "design value reused"
+      },
+      "T_exit_gas_K": {
+        "value": 2539.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "avg fuel exit"
+      },
+      "T_exit_peak_K": {
+        "value": 2750.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "PEAK fuel-exit gas (not solid fuel)"
+      },
+      "T_chamber_K": {
+        "value": 1803.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "avg propellant, chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 127.77777777777779,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "design value reused"
+      },
+      "duration_s": 2400.0,
+      "Isp_s": {
+        "value": 865.0,
+        "sigma": 5.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "'ideal vacuum', 901 s at the 2750 K peak"
+      },
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 4.585365853658537,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 260.55555555555554,
+          "source": "assumed",
+          "notes": "design-point stream, flow scaled to 18.8 kg/s total"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 1.3022439024390242,
+          "T_in_K": 127.77777777777779,
+          "T_out_K": 260.55555555555554,
+          "source": "assumed",
+          "notes": "design-point stream, flow scaled to 18.8 kg/s total"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.5410731707317072,
+          "T_in_K": 127.77777777777779,
+          "T_out_K": 191.66666666666669,
+          "source": "assumed",
+          "notes": "design-point stream, flow scaled to 18.8 kg/s total"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.11004878048780488,
+          "T_in_K": 127.77777777777779,
+          "T_out_K": 232.22222222222223,
+          "source": "assumed",
+          "notes": "design-point stream, flow scaled to 18.8 kg/s total"
+        }
+      ],
+      "extras": {
+        "core_stream_mdot_kg_s_assumed": 12.261268292682926
+      }
+    },
+    {
+      "name": "Table D-1 EP-II 4 (125 MW) (v10.1)",
+      "power_MW": {
+        "value": 124.9,
+        "sigma": 3.747,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 11.748042383,
+        "sigma": 0.23496084766,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 1702315.575683179,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 991.6666666666667,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 740.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 54.76546339232208,
+        "sigma": 5.4765463392322085,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 2.4766143402000003,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 131.71854792232023,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 0.8493824400500646,
+          "T_in_K": 54.76546339232208,
+          "T_out_K": 114.6750056282468,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.35291242227432257,
+          "T_in_K": 54.76546339232208,
+          "T_out_K": 85.57132854097847,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.0717787977507097,
+          "T_in_K": 54.76546339232208,
+          "T_out_K": 103.458447114511,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 2192245.654545094,
+        "T_in_prior_K": 54.76546339232208,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    },
+    {
+      "name": "Table D-1 EP-II 5 (188 MW) (v10.1)",
+      "power_MW": {
+        "value": 187.8,
+        "sigma": 5.634,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 11.7888656963,
+        "sigma": 0.23577731392600002,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2104279.9258748735,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 1497.2222222222224,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1106.6666666666667,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 79.5865308486853,
+        "sigma": 7.95865308486853,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 2.6399075934000003,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 174.2610285352422,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 0.8381626132979354,
+          "T_in_K": 79.5865308486853,
+          "T_out_K": 160.52785454496336,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.34825066327167736,
+          "T_in_K": 79.5865308486853,
+          "T_out_K": 122.12630896184119,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.07083064337729032,
+          "T_in_K": 79.5865308486853,
+          "T_out_K": 145.34431061465554,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 2692830.7030140786,
+        "T_in_prior_K": 79.5865308486853,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    },
+    {
+      "name": "Table D-1 EP-II 7 (259 MW) (v10.1)",
+      "power_MW": {
+        "value": 258.7,
+        "sigma": 7.760999999999999,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 13.598699252600001,
+        "sigma": 0.27197398505200004,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2653792.082140363,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 1788.888888888889,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1312.2222222222222,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 94.06874792790576,
+        "sigma": 9.406874792790576,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 3.1071077345,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 199.28276442335795,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 0.9611651584323871,
+          "T_in_K": 94.06874792790576,
+          "T_out_K": 186.66579921217615,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.3993573545599355,
+          "T_in_K": 94.06874792790576,
+          "T_out_K": 141.4837912718823,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.08122522465625807,
+          "T_in_K": 94.06874792790576,
+          "T_out_K": 168.47530112959842,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 3394471.33268943,
+        "T_in_prior_K": 94.06874792790576,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    },
+    {
+      "name": "Table D-1 EP-II 8 (313 MW) (v10.1)",
+      "power_MW": {
+        "value": 312.7,
+        "sigma": 9.380999999999998,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 13.6032351763,
+        "sigma": 0.272064703526,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 2916482.335010064,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2147.222222222222,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1567.7777777777778,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 110.28026099401777,
+        "sigma": 11.028026099401778,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 3.1887543611000004,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 230.40331381038538,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 0.9541008230699354,
+          "T_in_K": 110.28026099401777,
+          "T_out_K": 220.89010589283416,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.3964221729656774,
+          "T_in_K": 110.28026099401777,
+          "T_out_K": 165.10969119444252,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.08062823856929033,
+          "T_in_K": 110.28026099401777,
+          "T_out_K": 198.0997291452093,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 3732590.0168492706,
+        "T_in_prior_K": 110.28026099401777,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    },
+    {
+      "name": "Table D-1 EP-II 9 (392 MW) (v10.1)",
+      "power_MW": {
+        "value": 392.5,
+        "sigma": 11.775,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 17.753605361800002,
+        "sigma": 0.355072107236,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 3732821.598521155,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2066.666666666667,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1511.111111111111,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 108.0792135551125,
+        "sigma": 10.807921355511251,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 4.0732594826,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 227.14501747882895,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 1.2532962031267096,
+          "T_in_K": 108.0792135551125,
+          "T_out_K": 213.08286671484058,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.5207357463695484,
+          "T_in_K": 108.0792135551125,
+          "T_out_K": 160.2965858439586,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.10591235519380647,
+          "T_in_K": 108.0792135551125,
+          "T_out_K": 191.5549750780996,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 4777364.278074978,
+        "T_in_prior_K": 108.0792135551125,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    },
+    {
+      "name": "Table D-1 EP-II 10 (460 MW) (v10.1)",
+      "power_MW": {
+        "value": 460.0,
+        "sigma": 13.799999999999999,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 17.780820904000002,
+        "sigma": 0.35561641808000005,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 4041706.725255082,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2388.888888888889,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1750.0,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 122.4503514970681,
+        "sigma": 12.24503514970681,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 4.154906109200001,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 258.12112386072283,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 1.2483096134590967,
+          "T_in_K": 122.4503514970681,
+          "T_out_K": 246.2789351911886,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.5186638534794838,
+          "T_in_K": 122.4503514970681,
+          "T_out_K": 182.5156727047138,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.10549095325006454,
+          "T_in_K": 122.4503514970681,
+          "T_out_K": 220.08423321334016,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 5175830.7450235905,
+        "T_in_prior_K": 122.4503514970681,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    },
+    {
+      "name": "Table D-1 EP-III FP1D (503 MW) (v10.1)",
+      "power_MW": {
+        "value": 503.0,
+        "sigma": 15.09,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 DATUS-calculated power"
+      },
+      "mdot_kg_s": {
+        "value": 18.833155202400004,
+        "sigma": 0.3766631040480001,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 total flow"
+      },
+      "chamber_pressure_Pa": {
+        "value": 4347144.473342424,
+        "sigma": 55158.058345344,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1"
+      },
+      "core_inlet_pressure_Pa": null,
+      "T_exit_gas_K": {
+        "value": 2522.222222222222,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 fuel-exit (with measured hot-end seal dP flows)"
+      },
+      "T_exit_peak_K": null,
+      "T_chamber_K": {
+        "value": 1801.111111111111,
+        "sigma": 30.0,
+        "plus": null,
+        "minus": null,
+        "source": "reported",
+        "notes": "Table D-1 chamber"
+      },
+      "T_fuel_max_K": null,
+      "T_core_inlet_K": {
+        "value": 125.81073827336044,
+        "sigma": 12.581073827336045,
+        "plus": null,
+        "minus": null,
+        "source": "assumed",
+        "notes": "v10.1: NOT measured; prior from the Fig. 37 design upstream heating scaled by P/mdot (inputs only)"
+      },
+      "duration_s": null,
+      "Isp_s": null,
+      "thrust_N": null,
+      "streams": [
+        {
+          "name": "tie rod (single-pass support/ZrH cooling)",
+          "mdot_kg_s": 4.6583936399,
+          "T_in_K": 27.77777777777778,
+          "T_out_K": 252.29998040690108,
+          "source": "reported flow / assumed T",
+          "notes": "v10.1: flow measured (Table D-1 moderator flow); heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "slat",
+          "mdot_kg_s": 1.2985910592741938,
+          "T_in_K": 125.81073827336044,
+          "T_out_K": 256.2430261014237,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "annulus",
+          "mdot_kg_s": 0.5395554401209678,
+          "T_in_K": 125.81073827336044,
+          "T_out_K": 188.71061649451016,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        },
+        {
+          "name": "MI",
+          "mdot_kg_s": 0.10974008951612906,
+          "T_in_K": 125.81073827336044,
+          "T_out_K": 228.47114367069554,
+          "source": "assumed",
+          "notes": "v10.1: flow scaled with non-moderator flow; heat = Fig. 37 design share of power x power [ASSUMED]"
+        }
+      ],
+      "extras": {
+        "v10_1_generated": true,
+        "calibrate": true,
+        "p_in_prior_Pa": 5570199.905912393,
+        "T_in_prior_K": 125.81073827336044,
+        "drum_angle_deg": null,
+        "prior_rule": "p_in = p_design (m/m_d) sqrt((P/m)/(P_d/m_d)); h_in = h(T_pump) + dh_up,design (P/m)/(P_d/m_d)"
+      }
+    }
+  ],
+  "notes": "Single-pass tie-rod cooling: 24% of the flow bypasses the fuel and joins the chamber, so chamber T (1837 K) << fuel exit T (2556 K).  Finseth: 'no attempt was made to maximize specific impulse'. | v10.1: 7 Table D-1 points (125-503 MW) are the calibration data; core-inlet p and T are NOT measured there and enter as latents with input-scaled priors.",
+  "data_quality": "high",
+  "extras": {}
+}
